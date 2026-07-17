@@ -1,0 +1,279 @@
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
+import { Phone, Mail, MapPin, Clock, HelpCircle, ChevronDown, CheckCircle2, Globe } from "lucide-react";
+import InfoCard from "../components/InfoCard";
+import ContactForm from "../components/ContactForm";
+
+const contactCards = [
+  {
+    icon: Phone,
+    title: "Phone Inquiries",
+    details: ["Wholesale Desk: +1 (555) 019-2834", "Procurement Desk: +1 (555) 019-2835"],
+    actionLabel: "Call Sourcing Desk",
+    actionHref: "tel:+15550192834",
+  },
+  {
+    icon: Mail,
+    title: "Email Channels",
+    details: ["Sales: sales@rspharma-dist.com", "Support: info@rspharma-dist.com"],
+    actionLabel: "Send Email Proposal",
+    actionHref: "mailto:sales@rspharma-dist.com",
+  },
+  {
+    icon: MapPin,
+    title: "Corporate Headquarters",
+    details: ["782 Medical Center Plaza", "Suite 400", "Chicago, IL 60611"],
+    actionLabel: "Find on Map",
+    actionHref: "#distribution-map",
+  },
+  {
+    icon: Clock,
+    title: "Working Hours",
+    details: ["Monday – Friday: 8:00 AM – 6:00 PM CST", "Saturday – Sunday: Closed", "Emergency: 24/7 Hotlines Active"],
+  },
+];
+
+const faqList = [
+  {
+    id: "faq-1",
+    question: "What are your minimum order values (MOV) for wholesale distribution?",
+    answer: "For standard clinical deliveries, we maintain a minimum order value of $2,500. This threshold ensures we can offer temperature-monitored, fully insured freight shipping options without sacrificing supply quality.",
+  },
+  {
+    id: "faq-2",
+    question: "How do you guarantee cold-chain compliance during summer transit?",
+    answer: "We utilize passive insulated polyurethane containers along with active temperature-logger tags inside every consignment. These tags transmit real-time telemetry back to our logisticians, guaranteeing that sensitive biologics stay within the 2°C to 8°C range.",
+  },
+  {
+    id: "faq-3",
+    question: "Is RS Pharma registered to export medicines internationally?",
+    answer: "Yes. We hold valid wholesale export licenses from state and federal regulators. We routinely prepare documentation for global clinical trials, international NGO relief, and licensed overseas healthcare clients under WHO-GDP requirements.",
+  },
+  {
+    id: "faq-4",
+    question: "How can we request batch specific COAs (Certificate of Analysis)?",
+    answer: "All shipments are accompanied by paper copies of CoA, FDA pedigree records, and regulatory checklists. Furthermore, digital PDFs of these certificates are securely saved to your client portal immediately upon dispatch validation.",
+  },
+  {
+    id: "faq-5",
+    question: "How do you handle product recalls?",
+    answer: "We maintain a rigorous electronic tracing system. In the extremely rare event of a manufacturer recall, our system instantly flags the affected batch numbers, identifies all recipient hospitals or pharmacies, and triggers immediate automated notifications and retrieval protocols.",
+  },
+];
+
+export default function Contact() {
+  const [activeFaq, setActiveFaq] = useState<string | null>(null);
+
+  const toggleFaq = (id: string) => {
+    if (activeFaq === id) {
+      setActiveFaq(null);
+    } else {
+      setActiveFaq(id);
+    }
+  };
+
+  return (
+    <div id="contact-page-container" className="space-y-0">
+      
+      {/* 1. HERO SECTION */}
+      <section className="relative pt-32 pb-16 md:pt-40 md:pb-24 overflow-hidden bg-slate-900 text-white">
+        <div className="absolute inset-0 bg-radial-gradient from-blue-900/40 via-transparent to-transparent pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-full h-12 bg-gradient-to-t from-[#fcfdfe] to-transparent pointer-events-none" />
+        
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center max-w-2xl">
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-xs font-semibold uppercase tracking-wider mb-4"
+          >
+            <Globe className="w-3.5 h-3.5" />
+            <span>Connect Worldwide</span>
+          </motion.div>
+          
+          <motion.h1
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="text-4xl sm:text-5xl font-bold tracking-tight mb-4 font-display"
+          >
+            Get in Touch
+          </motion.h1>
+          
+          <motion.p
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="text-slate-300 text-base md:text-lg font-light leading-relaxed"
+          >
+            Contact our dedicated clinical logisticians and account executives for procurement inquiries, partnership proposals, and supply-chain logistics.
+          </motion.p>
+        </div>
+      </section>
+
+      {/* 2. CONTACT INFORMATION CARDS */}
+      <section id="contact-info-cards" className="py-12 bg-[#fcfdfe]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {contactCards.map((card, idx) => (
+              <InfoCard
+                key={card.title}
+                icon={card.icon}
+                title={card.title}
+                details={card.details}
+                actionLabel={card.actionLabel}
+                actionHref={card.actionHref}
+                index={idx}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. CONTACT FORM & DISTRIBUTION MAP SPLIT */}
+      <section id="contact-main-section" className="py-16 bg-[#fcfdfe] border-t border-slate-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            
+            {/* Left Side: Contact Form Component */}
+            <div className="lg:col-span-7">
+              <ContactForm />
+            </div>
+
+            {/* Right Side: Google Maps Placeholder / Custom Map Graphic */}
+            <div className="lg:col-span-5 space-y-6" id="distribution-map">
+              <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-xs">
+                <h3 className="text-xl font-bold text-slate-900 mb-3 font-display">Distribution Coverage Map</h3>
+                <p className="text-slate-500 text-sm mb-6">
+                  Our main logistics warehouse coordinates shipments across North America, utilizing air freight lanes for global clinical partners.
+                </p>
+
+                {/* Styled Map Graphic Placeholders */}
+                <div className="relative bg-slate-950 rounded-xl overflow-hidden aspect-square flex flex-col justify-between p-6 shadow-inner border border-slate-800">
+                  {/* Digital global distribution grid representation */}
+                  <div className="absolute inset-0 opacity-15 pointer-events-none">
+                    <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                      <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                        <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#FFFFFF" strokeWidth="0.5" />
+                      </pattern>
+                      <rect width="100%" height="100%" fill="url(#grid)" />
+                    </svg>
+                  </div>
+
+                  {/* Distribution Center Node Dots */}
+                  <div className="absolute top-[40%] left-[30%] text-center">
+                    <span className="absolute inline-flex h-4 w-4 rounded-full bg-primary animate-ping opacity-75" />
+                    <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-primary border-2 border-white" />
+                    <span className="block text-[9px] font-bold text-white mt-1 uppercase tracking-wider bg-slate-900/90 px-1 py-0.5 rounded">HQ Depot (IL)</span>
+                  </div>
+
+                  <div className="absolute top-[65%] left-[45%] text-center">
+                    <span className="absolute inline-flex h-3 w-3 rounded-full bg-primary animate-ping opacity-75" style={{ animationDelay: "1s" }} />
+                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary border border-white" />
+                    <span className="block text-[8px] font-bold text-slate-300 mt-0.5 uppercase tracking-wider">South Hub (TX)</span>
+                  </div>
+
+                  <div className="absolute top-[55%] left-[75%] text-center">
+                    <span className="absolute inline-flex h-3 w-3 rounded-full bg-primary animate-ping opacity-75" style={{ animationDelay: "2s" }} />
+                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary border border-white" />
+                    <span className="block text-[8px] font-bold text-slate-300 mt-0.5 uppercase tracking-wider">East Hub (GA)</span>
+                  </div>
+
+                  {/* Flight/Shipment routes paths drawing */}
+                  <svg className="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+                    {/* Illinois to Texas path */}
+                    <path d="M 120,160 Q 150,210 180,260" stroke="#0F6CBD" strokeWidth="1.5" strokeDasharray="3 3" fill="none" strokeLinecap="round" />
+                    {/* Illinois to Georgia path */}
+                    <path d="M 120,160 Q 210,180 300,220" stroke="#0F6CBD" strokeWidth="1.5" strokeDasharray="3 3" fill="none" strokeLinecap="round" />
+                  </svg>
+
+                  {/* Header/Footer labels in map */}
+                  <div className="relative z-10 flex items-center justify-between">
+                    <span className="text-[10px] bg-emerald-500/20 text-emerald-300 px-2.5 py-1 rounded-full font-bold uppercase tracking-wider flex items-center gap-1.5 border border-emerald-500/30">
+                      <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse" />
+                      All Hubs Operational
+                    </span>
+                  </div>
+
+                  <div className="relative z-10 bg-slate-900/90 border border-slate-800 p-3 rounded-lg backdrop-blur-xs text-xs text-slate-400 space-y-1.5">
+                    <p className="font-bold text-white text-xs font-display">Logistics Information</p>
+                    <p className="text-[11px]">Primary Dispatch: Chicago O&apos;Hare Int&apos;l Cargo Terminal</p>
+                    <p className="text-[11px] text-primary">GPS Monitored Vans: Active Cold-Chain Tracking</p>
+                  </div>
+                </div>
+
+                <div className="mt-4 flex items-center gap-2.5 text-xs text-slate-500 bg-slate-50 p-3 rounded-xl border border-slate-100">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>Licensed to dispatch to clinics across all 50 states.</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* 4. FAQ SECTION */}
+      <section id="faq-section" className="py-20 bg-slate-50/50 border-t border-slate-100">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-50 text-primary rounded-full text-xs font-semibold uppercase tracking-wider">
+              <HelpCircle className="w-3.5 h-3.5" />
+              <span>Sourcing & Ordering FAQs</span>
+            </div>
+            <h2 className="text-3xl font-bold text-slate-900 tracking-tight font-display">
+              Frequently Asked Inquiries
+            </h2>
+            <p className="text-slate-500 text-sm">
+              Review answers to our most common questions regarding cold-chain operations, licensing validation, and shipping standards.
+            </p>
+          </div>
+
+          {/* Accordion List */}
+          <div className="space-y-4">
+            {faqList.map((faq) => {
+              const isSelected = activeFaq === faq.id;
+              return (
+                <div
+                  key={faq.id}
+                  id={`faq-item-${faq.id}`}
+                  className="bg-white rounded-xl border border-slate-100 overflow-hidden shadow-xs hover:shadow-sm transition-shadow duration-300"
+                >
+                  <button
+                    onClick={() => toggleFaq(faq.id)}
+                    className="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-semibold text-slate-800 hover:text-primary transition-colors focus:outline-none"
+                  >
+                    <span className="font-display text-sm md:text-base">{faq.question}</span>
+                    <ChevronDown
+                      className={`w-5 h-5 text-slate-400 shrink-0 transform transition-transform duration-350 ${
+                        isSelected ? "rotate-180 text-primary" : ""
+                      }`}
+                    />
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {isSelected && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.25, ease: "easeInOut" }}
+                      >
+                        <div className="px-6 pb-6 pt-1 text-slate-600 text-sm leading-relaxed border-t border-slate-50">
+                          {faq.answer}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  );
+}
