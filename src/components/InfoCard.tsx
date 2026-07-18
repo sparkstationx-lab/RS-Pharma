@@ -23,7 +23,7 @@ export default function InfoCard({ icon: Icon, title, details, actionLabel, acti
       className="bg-white p-6 rounded-2xl border border-slate-100 shadow-xs hover:shadow-md transition-all duration-300 flex flex-col h-full"
     >
       <div className="flex items-center gap-4 mb-4">
-        <div className="p-3 bg-blue-50 text-primary rounded-xl">
+        <div className="p-3 bg-harmony-cream/25 text-primary rounded-xl">
           <Icon className="w-6 h-6" />
         </div>
         <h3 className="font-semibold text-lg text-slate-800 font-display">{title}</h3>

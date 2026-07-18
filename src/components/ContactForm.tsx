@@ -57,16 +57,16 @@ export default function ContactForm() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
-            className="bg-emerald-50 border border-emerald-200 p-6 rounded-xl text-emerald-800 flex flex-col items-center text-center my-6"
+            className="bg-harmony-mint/10 border border-harmony-mint/30 p-6 rounded-xl text-slate-800 flex flex-col items-center text-center my-6"
           >
-            <CheckCircle2 className="w-12 h-12 text-emerald-600 mb-3" />
+            <CheckCircle2 className="w-12 h-12 text-harmony-mint mb-3" />
             <h4 className="font-bold text-lg font-display">Thank you!</h4>
-            <p className="text-sm mt-1 text-emerald-700 max-w-sm">
+            <p className="text-sm mt-1 text-slate-600 max-w-sm">
               Your inquiry has been submitted successfully. A representative from RS Pharma will contact you shortly.
             </p>
             <button
               onClick={() => setStatus("idle")}
-              className="mt-4 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold transition-colors duration-200"
+              className="mt-4 px-4 py-2 bg-harmony-teal hover:bg-harmony-dark text-white rounded-lg text-xs font-semibold transition-colors duration-200"
             >
               Send Another Message
             </button>

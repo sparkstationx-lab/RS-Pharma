@@ -35,7 +35,7 @@ export default function Hero() {
       />
       
       {/* Absolute overlay for additional color cast and vignette */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#09284e]/40 via-transparent to-slate-950/60 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#05668D]/40 via-transparent to-slate-950/60 pointer-events-none" />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
         <motion.div
@@ -47,7 +47,7 @@ export default function Hero() {
           {/* Tagline */}
           <motion.div
             variants={itemVariants}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-blue-500/10 border border-blue-400/20 text-blue-300 rounded-full text-xs font-bold tracking-widest uppercase shadow-xs backdrop-blur-md"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-harmony-mint/10 border border-harmony-mint/20 text-harmony-turquoise rounded-full text-xs font-bold tracking-widest uppercase shadow-xs backdrop-blur-md"
           >
             <span>FDA Registered & Licensed Wholesaler</span>
           </motion.div>
@@ -58,7 +58,7 @@ export default function Hero() {
             className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.15] font-display max-w-4xl"
           >
             Trusted Pharmaceutical <br className="hidden sm:inline" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-blue-300 to-indigo-300">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-harmony-turquoise via-harmony-mint to-harmony-cream">
               Distribution Partner
             </span>
           </motion.h1>
@@ -80,7 +80,7 @@ export default function Hero() {
               <Link
                 id="hero-contact-us-btn"
                 to="/contact"
-                className="w-full sm:w-auto px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-sm font-bold shadow-lg shadow-blue-600/20 hover:shadow-xl hover:shadow-blue-600/35 transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer border border-blue-500/30"
+                className="w-full sm:w-auto px-8 py-4 bg-primary hover:bg-primary-hover text-white rounded-xl text-sm font-bold shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/35 transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer border border-primary/30"
               >
                 <span>Contact Us</span>
                 <ArrowRight className="w-4 h-4" />
@@ -93,7 +93,7 @@ export default function Hero() {
                 to="/about"
                 className="w-full sm:w-auto px-8 py-4 bg-white/10 hover:bg-white/15 text-white border border-white/20 hover:border-white/30 rounded-xl text-sm font-bold backdrop-blur-md shadow-xs hover:shadow-md transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer"
               >
-                <ShoppingBag className="w-4 h-4 text-blue-300" />
+                <ShoppingBag className="w-4 h-4 text-harmony-turquoise" />
                 <span>View All Products</span>
               </Link>
             </motion.div>

@@ -37,28 +37,28 @@ const accreditations = [
     code: "REG #940-GDP",
     desc: "Good Distribution Practice certified for safe pharmaceutical handling and storage.",
     icon: ShieldCheck,
-    color: "from-blue-500 to-indigo-500"
+    color: "from-harmony-dark to-harmony-teal"
   },
   {
     title: "FDA Registered",
     code: "FED LICENSE #8139",
     desc: "Formally registered wholesaler compliant with national health safety mandates.",
     icon: Milestone,
-    color: "from-indigo-500 to-purple-500"
+    color: "from-harmony-teal to-harmony-mint"
   },
   {
     title: "Cold-Chain Certified",
     code: "THERMO #204-CC",
     desc: "Rigorous thermal mapping validation for sensitive biologics and insulin products.",
     icon: Compass,
-    color: "from-sky-500 to-emerald-500"
+    color: "from-harmony-mint to-harmony-turquoise"
   },
   {
     title: "Traceability Compliant",
     code: "DSCSA Compliant",
     desc: "Full electronic product tracking in accordance with the Drug Supply Chain Security Act.",
     icon: Award,
-    color: "from-emerald-500 to-teal-500"
+    color: "from-harmony-turquoise to-harmony-cream"
   }
 ];
 
@@ -74,11 +74,11 @@ export default function About() {
     >
       
       {/* 1. HERO SECTION */}
-      <section className="relative pt-36 pb-20 md:pt-44 md:pb-28 overflow-hidden bg-gradient-to-tr from-slate-950 via-blue-950 to-indigo-950 text-white">
+      <section className="relative pt-36 pb-20 md:pt-44 md:pb-28 overflow-hidden bg-gradient-to-tr from-slate-950 via-harmony-dark to-harmony-teal text-white">
         <motion.div 
           animate={{ scale: [1, 1.1, 1], opacity: [0.1, 0.2, 0.1] }}
           transition={{ duration: 10, repeat: Infinity }}
-          className="absolute inset-0 bg-radial-gradient from-blue-500/30 via-transparent to-transparent pointer-events-none" 
+          className="absolute inset-0 bg-radial-gradient from-harmony-turquoise/30 via-transparent to-transparent pointer-events-none" 
         />
         <div className="absolute bottom-0 left-0 w-full h-16 bg-gradient-to-t from-slate-950 to-transparent pointer-events-none" />
         
@@ -87,9 +87,9 @@ export default function About() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 bg-white/10 backdrop-blur-xs text-blue-200 rounded-full text-xs font-bold uppercase tracking-wider mb-6 border border-white/5"
+            className="inline-flex items-center gap-2 px-4 py-1.5 bg-white/10 backdrop-blur-xs text-harmony-cream rounded-full text-xs font-bold uppercase tracking-wider mb-6 border border-white/5"
           >
-            <Sparkles className="w-3.5 h-3.5 text-blue-300" />
+            <Sparkles className="w-3.5 h-3.5 text-harmony-turquoise" />
             <span>Discover Our Story</span>
           </motion.div>
           
@@ -97,7 +97,7 @@ export default function About() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-6 font-display text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-blue-100"
+            className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-6 font-display text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-harmony-cream"
           >
             About RS Pharma
           </motion.h1>
@@ -136,7 +136,7 @@ export default function About() {
                 {/* Trust Indicators */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
                   <div className="flex items-start gap-4 bg-slate-50 p-5 rounded-2xl border border-slate-200/50 shadow-xs">
-                    <div className="p-2.5 bg-blue-50 text-primary rounded-xl shrink-0">
+                    <div className="p-2.5 bg-harmony-cream/25 text-primary rounded-xl shrink-0">
                       <ShieldCheck className="w-5 h-5" />
                     </div>
                     <div>
@@ -145,7 +145,7 @@ export default function About() {
                     </div>
                   </div>
                   <div className="flex items-start gap-4 bg-slate-50 p-5 rounded-2xl border border-slate-200/50 shadow-xs">
-                    <div className="p-2.5 bg-blue-50 text-primary rounded-xl shrink-0">
+                    <div className="p-2.5 bg-harmony-cream/25 text-primary rounded-xl shrink-0">
                       <Milestone className="w-5 h-5" />
                     </div>
                     <div>
@@ -159,7 +159,7 @@ export default function About() {
               {/* Illustration / Image Placeholders */}
               <div className="lg:col-span-5 relative">
                 <div className="absolute -top-4 -left-4 w-24 h-24 bg-primary/10 rounded-full blur-xl pointer-events-none" />
-                <div className="absolute -bottom-4 -right-4 w-32 h-32 bg-blue-400/10 rounded-full blur-2xl pointer-events-none" />
+                <div className="absolute -bottom-4 -right-4 w-32 h-32 bg-harmony-mint/10 rounded-full blur-2xl pointer-events-none" />
                 <div className="relative rounded-3xl overflow-hidden shadow-xl border border-slate-200/65 bg-white p-2">
                   <img
                     src="https://images.unsplash.com/photo-1532187643603-ba119ca4109e?auto=format&fit=crop&w=800&q=80"
@@ -190,7 +190,7 @@ export default function About() {
                 className="bg-slate-50 p-8 md:p-12 rounded-3xl border border-slate-200/50 relative group overflow-hidden shadow-sm"
               >
                 <div className="absolute top-0 left-0 w-2 h-full bg-primary" />
-                <div className="p-3 bg-blue-50 text-primary rounded-2xl inline-block mb-6">
+                <div className="p-3 bg-harmony-cream/25 text-primary rounded-2xl inline-block mb-6">
                   <Compass className="w-6 h-6 animate-spin-slow" />
                 </div>
                 <h3 className="text-2xl font-bold text-slate-900 mb-4 font-display">Our Mission</h3>
@@ -208,8 +208,8 @@ export default function About() {
                 whileHover={{ y: -6 }}
                 className="bg-slate-50 p-8 md:p-12 rounded-3xl border border-slate-200/50 relative group overflow-hidden shadow-sm"
               >
-                <div className="absolute top-0 left-0 w-2 h-full bg-emerald-500" />
-                <div className="p-3 bg-emerald-50 text-emerald-600 rounded-2xl inline-block mb-6">
+                <div className="absolute top-0 left-0 w-2 h-full bg-harmony-mint" />
+                <div className="p-3 bg-harmony-cream/25 text-harmony-teal rounded-2xl inline-block mb-6">
                   <Eye className="w-6 h-6" />
                 </div>
                 <h3 className="text-2xl font-bold text-slate-900 mb-4 font-display">Our Vision</h3>
@@ -227,7 +227,7 @@ export default function About() {
           <div className="max-w-6xl mx-auto">
             
             <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
-              <span className="text-xs font-bold uppercase bg-blue-100/80 text-primary px-3.5 py-1.5 rounded-full tracking-wider shadow-3xs">
+              <span className="text-xs font-bold uppercase bg-harmony-cream/35 text-primary px-3.5 py-1.5 rounded-full tracking-wider shadow-3xs">
                 Rigorous Standards
               </span>
               <h2 className="text-3xl font-extrabold text-slate-900 font-display">
@@ -254,7 +254,7 @@ export default function About() {
                         <div className="p-2.5 bg-white text-slate-700 rounded-xl group-hover:bg-primary group-hover:text-white transition-all duration-300 border border-slate-200/50">
                           <Icon className="w-5 h-5" />
                         </div>
-                        <span className="text-[10px] font-bold text-primary font-mono tracking-wider bg-blue-50 px-2 py-0.5 rounded border border-blue-100/30">
+                        <span className="text-[10px] font-bold text-primary font-mono tracking-wider bg-harmony-cream/25 px-2 py-0.5 rounded border border-harmony-cream/45">
                           {item.code}
                         </span>
                       </div>
@@ -278,7 +278,7 @@ export default function About() {
           <div className="max-w-6xl mx-auto">
             
             <div className="text-center max-w-2xl mx-auto mb-20 space-y-4">
-              <span className="text-xs font-bold uppercase bg-blue-50 text-primary px-3.5 py-1.5 rounded-full tracking-wider shadow-3xs">
+              <span className="text-xs font-bold uppercase bg-harmony-cream/35 text-primary px-3.5 py-1.5 rounded-full tracking-wider shadow-3xs">
                 Corporate History
               </span>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 font-display">
@@ -315,7 +315,7 @@ export default function About() {
 
                       {/* Content Block */}
                       <div className={`pl-14 md:pl-0 w-full md:w-[45%] ${isEven ? "md:text-right md:pr-10" : "md:pl-10"}`}>
-                        <span className="inline-block px-3 py-1 bg-gradient-to-r from-primary to-blue-600 text-white text-xs font-extrabold rounded-lg mb-3 shadow-xs">
+                        <span className="inline-block px-3 py-1 bg-gradient-to-r from-primary to-harmony-teal text-white text-xs font-extrabold rounded-lg mb-3 shadow-xs">
                           {ev.year}
                         </span>
                         <h4 className="text-xl font-bold text-slate-900 mb-2 font-display">{ev.title}</h4>
@@ -351,7 +351,7 @@ export default function About() {
 
               {/* Right Column Text */}
               <div className="lg:col-span-7 space-y-6 text-left">
-                <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-blue-50 text-primary rounded-full text-xs font-bold uppercase tracking-wider shadow-3xs">
+                <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-harmony-cream/35 text-primary rounded-full text-xs font-bold uppercase tracking-wider shadow-3xs">
                   <TrendingUp className="w-3.5 h-3.5" />
                   <span>Our Strategic Future</span>
                 </div>
@@ -375,11 +375,11 @@ export default function About() {
                     <p className="font-normal"><strong className="text-slate-950 font-bold">Zero-Loss Temperature Depots:</strong> Smart multi-grid continuous power configurations at all storage centers.</p>
                   </div>
                   <div className="flex items-start gap-3 text-sm text-slate-700 bg-slate-50 p-4.5 rounded-2xl border border-slate-200/50 shadow-3xs">
-                    <div className="w-2 h-2 bg-emerald-500 rounded-full mt-2 shrink-0 animate-pulse" />
+                    <div className="w-2 h-2 bg-harmony-mint rounded-full mt-2 shrink-0 animate-pulse" />
                     <p className="font-normal"><strong className="text-slate-950 font-bold">Expanding Bio-Similar Pipelines:</strong> Securing state-approved exclusive distribution of next-generation biologics.</p>
                   </div>
                   <div className="flex items-start gap-3 text-sm text-slate-700 bg-slate-50 p-4.5 rounded-2xl border border-slate-200/50 shadow-3xs">
-                    <div className="w-2 h-2 bg-indigo-500 rounded-full mt-2 shrink-0 animate-pulse" />
+                    <div className="w-2 h-2 bg-harmony-turquoise rounded-full mt-2 shrink-0 animate-pulse" />
                     <p className="font-normal"><strong className="text-slate-950 font-bold">Traceability Hub:</strong> Empowering purchasing managers with end-to-end electronic DSCA documentation.</p>
                   </div>
                 </div>
@@ -402,7 +402,7 @@ export default function About() {
               <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} className="inline-block">
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-2.5 px-8 py-4.5 bg-gradient-to-r from-primary to-blue-600 hover:from-primary-hover hover:to-blue-700 text-white rounded-2xl font-bold shadow-md shadow-primary/20 transition-all duration-300 cursor-pointer"
+                  className="inline-flex items-center gap-2.5 px-8 py-4.5 bg-gradient-to-r from-primary to-harmony-teal hover:from-primary-hover hover:to-harmony-hover text-white rounded-2xl font-bold shadow-md shadow-primary/20 transition-all duration-300 cursor-pointer"
                 >
                   <PhoneCall className="w-4 h-4" />
                   <span>Contact Us Today</span>

@@ -47,8 +47,8 @@ export default function FAQSection() {
         
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-blue-50 text-primary rounded-full text-xs font-bold uppercase tracking-wider shadow-3xs">
-            <HelpCircle className="w-3.5 h-3.5 text-blue-600 animate-pulse" />
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-harmony-cream/35 text-primary rounded-full text-xs font-bold uppercase tracking-wider shadow-3xs">
+            <HelpCircle className="w-3.5 h-3.5 text-harmony-teal animate-pulse" />
             <span>General FAQ Support</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-display">
@@ -99,7 +99,7 @@ export default function FAQSection() {
         </div>
 
         {/* Dynamic Help Banner */}
-        <div className="mt-12 p-5 bg-blue-50/50 border border-blue-100 rounded-2xl flex items-start gap-4">
+        <div className="mt-12 p-5 bg-harmony-cream/15 border border-harmony-cream/45 rounded-2xl flex items-start gap-4">
           <AlertCircle className="w-5 h-5 text-primary shrink-0 mt-0.5" />
           <div>
             <h4 className="text-sm font-bold text-slate-900 font-display">Have a custom regulatory inquiry or wholesale order?</h4>

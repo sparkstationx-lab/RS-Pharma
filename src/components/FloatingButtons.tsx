@@ -57,7 +57,7 @@ export default function FloatingButtons() {
         href="tel:+918810660831"
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="md:hidden flex items-center gap-2 px-5 py-3.5 bg-gradient-to-r from-primary to-blue-600 text-white rounded-full shadow-xl hover:from-primary-hover hover:to-blue-700 shadow-primary/20 cursor-pointer pointer-events-auto hover:-translate-y-1 active:translate-y-0 transition-all duration-300"
+        className="md:hidden flex items-center gap-2 px-5 py-3.5 bg-gradient-to-r from-primary to-harmony-teal text-white rounded-full shadow-xl hover:from-primary-hover hover:to-harmony-dark shadow-primary/20 cursor-pointer pointer-events-auto hover:-translate-y-1 active:translate-y-0 transition-all duration-300"
         title="Call procurement now"
       >
         <Phone className="w-4 h-4 animate-bounce" />

@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { Activity, MapPin, Phone, Mail, Clock, ShieldCheck, HeartPulse } from "lucide-react";
+import logoImg from "@/assets/logoo.png";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -39,8 +40,13 @@ export default function Footer() {
           {/* Logo & Intro */}
           <div className="space-y-5">
             <Link to="/" className="flex items-center gap-2.5 group cursor-pointer">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary to-blue-500 flex items-center justify-center text-white shadow-md shadow-primary/25">
-                <Activity className="w-5 h-5" />
+              <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-primary shadow-md overflow-hidden border border-white/10">
+                <img
+                  src={logoImg}
+                  alt="RS Pharma Logo"
+                  className="w-full h-full object-contain p-1.5"
+                  referrerPolicy="no-referrer"
+                />
               </div>
               <span className="font-display font-black text-xl tracking-tight text-white group-hover:text-primary transition-colors duration-200">
                 RS Pharma

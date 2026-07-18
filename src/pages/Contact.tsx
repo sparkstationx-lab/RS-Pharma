@@ -88,11 +88,11 @@ export default function Contact() {
     >
       
       {/* 1. HERO SECTION */}
-      <section className="relative pt-36 pb-20 md:pt-44 md:pb-28 overflow-hidden bg-gradient-to-tr from-slate-950 via-blue-950 to-indigo-950 text-white">
+      <section className="relative pt-36 pb-20 md:pt-44 md:pb-28 overflow-hidden bg-gradient-to-tr from-slate-950 via-harmony-dark to-harmony-teal text-white">
         <motion.div 
           animate={{ scale: [1, 1.12, 1], opacity: [0.1, 0.22, 0.1] }}
           transition={{ duration: 12, repeat: Infinity }}
-          className="absolute inset-0 bg-radial-gradient from-blue-500/25 via-transparent to-transparent pointer-events-none" 
+          className="absolute inset-0 bg-radial-gradient from-harmony-turquoise/25 via-transparent to-transparent pointer-events-none" 
         />
         <div className="absolute bottom-0 left-0 w-full h-16 bg-gradient-to-t from-slate-950 to-transparent pointer-events-none" />
         
@@ -101,9 +101,9 @@ export default function Contact() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 bg-white/10 backdrop-blur-xs text-blue-200 rounded-full text-xs font-bold uppercase tracking-wider mb-6 border border-white/5"
+            className="inline-flex items-center gap-2 px-4 py-1.5 bg-white/10 backdrop-blur-xs text-harmony-cream rounded-full text-xs font-bold uppercase tracking-wider mb-6 border border-white/5"
           >
-            <Globe className="w-3.5 h-3.5 text-blue-300" />
+            <Globe className="w-3.5 h-3.5 text-harmony-turquoise" />
             <span>Connect Worldwide</span>
           </motion.div>
           
@@ -111,7 +111,7 @@ export default function Contact() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-6 font-display text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-blue-100"
+            className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-6 font-display text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-harmony-cream"
           >
             Get in Touch
           </motion.h1>
@@ -162,7 +162,7 @@ export default function Contact() {
               {/* Right Side: Google Maps Placeholder / Custom Map Graphic */}
               <div className="lg:col-span-5 space-y-6 text-left" id="distribution-map">
                 <div className="bg-slate-50 p-8 rounded-3xl border border-slate-200/55 relative overflow-hidden group shadow-xs">
-                  <div className="absolute top-0 left-0 h-1.5 w-full bg-gradient-to-r from-primary to-blue-500" />
+                  <div className="absolute top-0 left-0 h-1.5 w-full bg-gradient-to-r from-primary to-harmony-mint" />
                   <h3 className="text-2xl font-extrabold text-slate-900 mb-3 font-display">Distribution Coverage Map</h3>
                   <p className="text-slate-500 text-sm mb-6 leading-relaxed font-normal">
                     Our main logistics warehouse coordinates shipments across India, utilizing express logistics networks and climate-controlled transport lanes.
@@ -182,35 +182,35 @@ export default function Contact() {
 
                     {/* Distribution Center Node Dots */}
                     <div className="absolute top-[40%] left-[30%] text-center">
-                      <span className="absolute inline-flex h-4 w-4 rounded-full bg-primary animate-ping opacity-75" />
-                      <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-primary border-2 border-white" />
+                      <span className="absolute inline-flex h-4 w-4 rounded-full bg-harmony-turquoise animate-ping opacity-75" />
+                      <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-harmony-turquoise border-2 border-white" />
                       <span className="block text-[9px] font-bold text-white mt-1 uppercase tracking-wider bg-slate-900/95 px-2 py-0.5 rounded shadow-sm">HQ Depot (GW)</span>
                     </div>
 
                     <div className="absolute top-[65%] left-[45%] text-center">
-                      <span className="absolute inline-flex h-3 w-3 rounded-full bg-primary animate-ping opacity-75" style={{ animationDelay: "1s" }} />
-                      <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary border border-white" />
+                      <span className="absolute inline-flex h-3 w-3 rounded-full bg-harmony-mint animate-ping opacity-75" style={{ animationDelay: "1s" }} />
+                      <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-harmony-mint border border-white" />
                       <span className="block text-[8px] font-bold text-slate-300 mt-0.5 uppercase tracking-wider">West Hub (MH)</span>
                     </div>
 
                     <div className="absolute top-[55%] left-[75%] text-center">
-                      <span className="absolute inline-flex h-3 w-3 rounded-full bg-primary animate-ping opacity-75" style={{ animationDelay: "2s" }} />
-                      <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary border border-white" />
+                      <span className="absolute inline-flex h-3 w-3 rounded-full bg-harmony-mint animate-ping opacity-75" style={{ animationDelay: "2s" }} />
+                      <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-harmony-mint border border-white" />
                       <span className="block text-[8px] font-bold text-slate-300 mt-0.5 uppercase tracking-wider">South Hub (KA)</span>
                     </div>
 
                     {/* Flight/Shipment routes paths drawing */}
                     <svg className="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
                       {/* Gwalior to Maharashtra path */}
-                      <path d="M 120,160 Q 150,210 180,260" stroke="#0F6CBD" strokeWidth="1.5" strokeDasharray="3 3" fill="none" strokeLinecap="round" />
+                      <path d="M 120,160 Q 150,210 180,260" stroke="#028090" strokeWidth="1.5" strokeDasharray="3 3" fill="none" strokeLinecap="round" />
                       {/* Gwalior to Karnataka path */}
-                      <path d="M 120,160 Q 210,180 300,220" stroke="#0F6CBD" strokeWidth="1.5" strokeDasharray="3 3" fill="none" strokeLinecap="round" />
+                      <path d="M 120,160 Q 210,180 300,220" stroke="#028090" strokeWidth="1.5" strokeDasharray="3 3" fill="none" strokeLinecap="round" />
                     </svg>
 
                     {/* Header/Footer labels in map */}
                     <div className="relative z-10 flex items-center justify-between">
-                      <span className="text-[10px] bg-emerald-500/20 text-emerald-300 px-3 py-1 rounded-full font-bold uppercase tracking-wider flex items-center gap-1.5 border border-emerald-500/30 backdrop-blur-xs">
-                        <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse" />
+                      <span className="text-[10px] bg-harmony-mint/20 text-harmony-turquoise px-3 py-1 rounded-full font-bold uppercase tracking-wider flex items-center gap-1.5 border border-harmony-mint/30 backdrop-blur-xs">
+                        <span className="w-1.5 h-1.5 bg-harmony-mint rounded-full animate-pulse" />
                         All Hubs Operational
                       </span>
                     </div>
@@ -238,8 +238,8 @@ export default function Contact() {
           <div className="max-w-4xl mx-auto text-left relative z-10">
             
             <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
-              <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-blue-50 text-primary rounded-full text-xs font-bold uppercase tracking-wider shadow-3xs">
-                <HelpCircle className="w-3.5 h-3.5 text-blue-600 animate-pulse" />
+              <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-harmony-cream/35 text-primary rounded-full text-xs font-bold uppercase tracking-wider shadow-3xs">
+                <HelpCircle className="w-3.5 h-3.5 text-harmony-teal animate-pulse" />
                 <span>Sourcing & Ordering FAQs</span>
               </div>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-display">

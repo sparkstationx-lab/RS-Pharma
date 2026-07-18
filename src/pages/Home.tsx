@@ -61,7 +61,7 @@ export default function Home() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent flex items-end p-6">
                     <div>
-                      <p className="text-xs font-bold text-primary-light uppercase tracking-wider">Quality Operations</p>
+                      <p className="text-xs font-bold text-harmony-turquoise uppercase tracking-wider">Quality Operations</p>
                       <p className="text-white font-bold text-lg font-display">GMP Certified Warehousing</p>
                     </div>
                   </div>
@@ -70,7 +70,7 @@ export default function Home() {
 
               {/* Right Information Text */}
               <div className="lg:col-span-7 space-y-6">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-50 text-primary rounded-full text-xs font-semibold uppercase tracking-wide">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-harmony-cream/35 text-primary rounded-full text-xs font-semibold uppercase tracking-wide">
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>About RS Pharma</span>
                 </div>
@@ -112,7 +112,7 @@ export default function Home() {
             
             {/* Section Header */}
             <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
-              <span className="text-xs font-bold bg-blue-50 text-primary px-3 py-1 rounded-full uppercase tracking-wider">
+              <span className="text-xs font-bold bg-harmony-cream/35 text-primary px-3 py-1 rounded-full uppercase tracking-wider">
                 Corporate Philosophy
               </span>
               <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 font-display">
