@@ -1,53 +1,95 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
-import { Compass, Eye, ShieldCheck, Milestone, TrendingUp, Sparkles, PhoneCall } from "lucide-react";
+import { Compass, Eye, ShieldCheck, Milestone, TrendingUp, Sparkles, PhoneCall, Shield, Award, CheckCircle, FileText } from "lucide-react";
 
 const timelineEvents = [
   {
     year: "2018",
     title: "Founding & Licensing",
-    description: "RS Pharma was established in Chicago with a certified local wholesale license, partnering with 5 major pharmaceutical companies.",
+    description: "RS Pharma was established with a certified wholesale license, partnering with top-tier global pharmaceutical manufacturers.",
   },
   {
     year: "2020",
     title: "Cold-Chain Expansion",
-    description: "Successfully commissioned a state-of-the-art cold-storage distribution center, adding temperature-sensitive biologics to our portfolio.",
+    description: "Commissioned a state-of-the-art cold-storage distribution depot, adding temperature-critical biologics and vaccines.",
   },
   {
     year: "2022",
     title: "FDA & WHO-GDP Registration",
-    description: "Acquired formal Good Distribution Practice (GDP) certification and passed rigorous FDA inspections with perfect compliance ratings.",
+    description: "Acquired official Good Distribution Practice (GDP) certification and passed thorough audits with perfect compliance metrics.",
   },
   {
     year: "2024",
     title: "National Network Deployment",
-    description: "Opened regional logistical hubs in Houston and Atlanta, reducing regional delivery lead times by 40% for emergency clinics.",
+    description: "Opened regional logistic depots in Houston and Atlanta, reducing regional emergency transit times by 40%.",
   },
   {
     year: "2026",
     title: "Digital Sourcing Integration",
-    description: "Rolled out client portal integration, allowing hospital purchasing agents to view verified batch numbers and real-time transit telemetry.",
+    description: "Rolled out client portal integration, enabling real-time batch checks, temperature telemetry logs, and online ordering.",
   },
+];
+
+const accreditations = [
+  {
+    title: "WHO-GDP Compliant",
+    code: "REG #940-GDP",
+    desc: "Good Distribution Practice certified for safe pharmaceutical handling and storage.",
+    icon: ShieldCheck,
+    color: "from-blue-500 to-indigo-500"
+  },
+  {
+    title: "FDA Registered",
+    code: "FED LICENSE #8139",
+    desc: "Formally registered wholesaler compliant with national health safety mandates.",
+    icon: Milestone,
+    color: "from-indigo-500 to-purple-500"
+  },
+  {
+    title: "Cold-Chain Certified",
+    code: "THERMO #204-CC",
+    desc: "Rigorous thermal mapping validation for sensitive biologics and insulin products.",
+    icon: Compass,
+    color: "from-sky-500 to-emerald-500"
+  },
+  {
+    title: "Traceability Compliant",
+    code: "DSCSA Compliant",
+    desc: "Full electronic product tracking in accordance with the Drug Supply Chain Security Act.",
+    icon: Award,
+    color: "from-emerald-500 to-teal-500"
+  }
 ];
 
 export default function About() {
   return (
-    <div id="about-page-container" className="space-y-0">
+    <motion.div
+      id="about-page-container"
+      initial={{ opacity: 0, y: 15 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -15 }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
+      className="space-y-0"
+    >
       
       {/* 1. HERO SECTION */}
-      <section className="relative pt-32 pb-16 md:pt-40 md:pb-24 overflow-hidden bg-slate-900 text-white">
-        <div className="absolute inset-0 bg-radial-gradient from-blue-900/40 via-transparent to-transparent pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-full h-12 bg-gradient-to-t from-[#fcfdfe] to-transparent pointer-events-none" />
+      <section className="relative pt-36 pb-20 md:pt-44 md:pb-28 overflow-hidden bg-gradient-to-tr from-slate-950 via-blue-950 to-indigo-950 text-white">
+        <motion.div 
+          animate={{ scale: [1, 1.1, 1], opacity: [0.1, 0.2, 0.1] }}
+          transition={{ duration: 10, repeat: Infinity }}
+          className="absolute inset-0 bg-radial-gradient from-blue-500/30 via-transparent to-transparent pointer-events-none" 
+        />
+        <div className="absolute bottom-0 left-0 w-full h-16 bg-gradient-to-t from-slate-50 to-transparent pointer-events-none" />
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center max-w-3xl">
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-1 px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-xs font-semibold uppercase tracking-wider mb-4"
+            className="inline-flex items-center gap-2 px-4 py-1.5 bg-white/10 backdrop-blur-xs text-blue-200 rounded-full text-xs font-bold uppercase tracking-wider mb-6 border border-white/5"
           >
-            <Sparkles className="w-3.5 h-3.5" />
+            <Sparkles className="w-3.5 h-3.5 text-blue-300" />
             <span>Discover Our Story</span>
           </motion.div>
           
@@ -55,7 +97,7 @@ export default function About() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-4xl sm:text-5xl font-bold tracking-tight mb-6 font-display"
+            className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-6 font-display text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-blue-100"
           >
             About RS Pharma
           </motion.h1>
@@ -64,7 +106,7 @@ export default function About() {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-slate-300 text-lg md:text-xl font-light leading-relaxed"
+            className="text-slate-300 text-lg md:text-xl font-normal leading-relaxed max-w-2xl mx-auto"
           >
             A premier pharmaceutical wholesaler committed to providing flawless, safe, and efficient global therapeutic supply networks.
           </motion.p>
@@ -72,35 +114,39 @@ export default function About() {
       </section>
 
       {/* 2. COMPANY INTRODUCTION */}
-      <section id="company-introduction-section" className="py-20 bg-[#fcfdfe]">
+      <section id="company-introduction-section" className="py-24 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
             
             {/* Detailed Intro Text */}
             <div className="lg:col-span-7 space-y-6">
-              <h2 className="text-3xl font-bold text-slate-900 tracking-tight font-display">
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-display leading-tight">
                 Dedicated to Safeguarding Patient Health through Logistic Excellence
               </h2>
-              <p className="text-slate-600 leading-relaxed">
+              <p className="text-slate-600 leading-relaxed font-normal">
                 At RS Pharma, we operate with a singular, high-responsibility purpose: to distribute lifesaving pharmaceuticals safely, transparently, and swiftly. We coordinate with healthcare clinics, nursing centers, global clinical trial organizers, and retail pharmacy franchises, providing standard and complex supply chain support.
               </p>
-              <p className="text-slate-600 leading-relaxed">
+              <p className="text-slate-600 leading-relaxed font-normal">
                 We understand that every shipment contains critical, patient-essential therapeutics. That is why we mandate strict environmental monitoring inside our cargo vans, utilize state-of-the-art batch separation in our climate-controlled warehouses, and execute comprehensive product origin screening to ensure 100% genuine medical supplies.
               </p>
               
               {/* Trust Indicators */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
-                <div className="flex items-start gap-3 bg-slate-50 p-4 rounded-xl border border-slate-100">
-                  <ShieldCheck className="w-5 h-5 text-primary mt-0.5 shrink-0" />
+                <div className="flex items-start gap-4 bg-white p-5 rounded-2xl border border-slate-200/50 shadow-xs">
+                  <div className="p-2.5 bg-blue-50 text-primary rounded-xl shrink-0">
+                    <ShieldCheck className="w-5 h-5" />
+                  </div>
                   <div>
-                    <h4 className="font-semibold text-slate-900 text-sm font-display">WHO-GDP Complaint</h4>
+                    <h4 className="font-bold text-slate-900 text-sm font-display">WHO-GDP Complaint</h4>
                     <p className="text-xs text-slate-500 mt-1">Strict quality standards in storage and distribution.</p>
                   </div>
                 </div>
-                <div className="flex items-start gap-3 bg-slate-50 p-4 rounded-xl border border-slate-100">
-                  <Milestone className="w-5 h-5 text-primary mt-0.5 shrink-0" />
+                <div className="flex items-start gap-4 bg-white p-5 rounded-2xl border border-slate-200/50 shadow-xs">
+                  <div className="p-2.5 bg-blue-50 text-primary rounded-xl shrink-0">
+                    <Milestone className="w-5 h-5" />
+                  </div>
                   <div>
-                    <h4 className="font-semibold text-slate-900 text-sm font-display">FDA Inspected Facilities</h4>
+                    <h4 className="font-bold text-slate-900 text-sm font-display">FDA Registered Depots</h4>
                     <p className="text-xs text-slate-500 mt-1">Licensed and certified clinical-grade depots.</p>
                   </div>
                 </div>
@@ -109,13 +155,14 @@ export default function About() {
 
             {/* Illustration / Image Placeholders */}
             <div className="lg:col-span-5 relative">
-              <div className="absolute -top-4 -left-4 w-24 h-24 bg-primary/10 rounded-full blur-xl" />
-              <div className="relative rounded-2xl overflow-hidden shadow-lg border border-slate-100 bg-white p-2">
+              <div className="absolute -top-4 -left-4 w-24 h-24 bg-primary/10 rounded-full blur-xl pointer-events-none" />
+              <div className="absolute -bottom-4 -right-4 w-32 h-32 bg-blue-400/10 rounded-full blur-2xl pointer-events-none" />
+              <div className="relative rounded-3xl overflow-hidden shadow-xl border border-slate-200/65 bg-white p-2">
                 <img
                   src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80"
                   alt="RS Pharma research analyst working in safe medical environment"
                   referrerPolicy="no-referrer"
-                  className="rounded-xl w-full object-cover aspect-square"
+                  className="rounded-2xl w-full object-cover aspect-square hover:scale-103 transition-transform duration-500"
                   loading="lazy"
                 />
               </div>
@@ -126,42 +173,47 @@ export default function About() {
       </section>
 
       {/* 3. MISSION & VISION SECTION */}
-      <section id="mission-vision-section" className="py-20 bg-slate-50/50 border-y border-slate-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="mission-vision-section" className="py-24 bg-white relative overflow-hidden">
+        {/* Subtle background overlay */}
+        <div className="absolute inset-0 bg-radial-gradient from-blue-50/20 to-transparent pointer-events-none" />
+        
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             
             {/* Mission Card */}
             <motion.div
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 0, x: -25 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="bg-white p-8 md:p-10 rounded-2xl shadow-xs border border-slate-100 relative group overflow-hidden"
+              transition={{ duration: 0.6 }}
+              whileHover={{ y: -6 }}
+              className="bg-white p-8 md:p-12 rounded-3xl shadow-md shadow-slate-100/50 border border-slate-200/50 relative group overflow-hidden"
             >
               <div className="absolute top-0 left-0 w-2 h-full bg-primary" />
-              <div className="p-3 bg-blue-50 text-primary rounded-xl inline-block mb-6">
+              <div className="p-3 bg-blue-50 text-primary rounded-2xl inline-block mb-6">
                 <Compass className="w-6 h-6 animate-spin-slow" />
               </div>
               <h3 className="text-2xl font-bold text-slate-900 mb-4 font-display">Our Mission</h3>
-              <p className="text-slate-600 leading-relaxed text-sm">
+              <p className="text-slate-600 leading-relaxed text-sm font-normal">
                 To improve community wellness across our regional networks by maintaining a highly responsive, secure, and technologically advanced pharmaceutical wholesale infrastructure. We aim to protect patients and assist healthcare organizations by guaranteeing constant access to critical, genuine, and cost-effective medicines.
               </p>
             </motion.div>
 
             {/* Vision Card */}
             <motion.div
-              initial={{ opacity: 0, x: 20 }}
+              initial={{ opacity: 0, x: 25 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="bg-white p-8 md:p-10 rounded-2xl shadow-xs border border-slate-100 relative group overflow-hidden"
+              transition={{ duration: 0.6 }}
+              whileHover={{ y: -6 }}
+              className="bg-white p-8 md:p-12 rounded-3xl shadow-md shadow-slate-100/50 border border-slate-200/50 relative group overflow-hidden"
             >
               <div className="absolute top-0 left-0 w-2 h-full bg-emerald-500" />
-              <div className="p-3 bg-emerald-50 text-emerald-600 rounded-xl inline-block mb-6">
+              <div className="p-3 bg-emerald-50 text-emerald-600 rounded-2xl inline-block mb-6">
                 <Eye className="w-6 h-6" />
               </div>
               <h3 className="text-2xl font-bold text-slate-900 mb-4 font-display">Our Vision</h3>
-              <p className="text-slate-600 leading-relaxed text-sm">
+              <p className="text-slate-600 leading-relaxed text-sm font-normal">
                 To be recognized as the premier and most trustworthy healthcare distribution partner, driving modern supply-chain integrity, climate-responsible cold storage protocols, and zero-error therapeutic fulfillment across global medical corridors. We build supply networks that doctors and hospitals trust implicitly.
               </p>
             </motion.div>
@@ -170,18 +222,69 @@ export default function About() {
         </div>
       </section>
 
-      {/* 4. CHRONOLOGICAL TIMELINE SECTION */}
-      <section id="timeline-section" className="py-20 bg-white">
+      {/* NEW: INDUSTRY ACCREDITATIONS & LICENSE SHOWCASE */}
+      <section id="accreditations-section" className="py-24 bg-slate-50 border-y border-slate-200/60 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
-            <span className="text-xs font-bold uppercase bg-blue-50 text-primary px-3 py-1 rounded-full tracking-wider">
+            <span className="text-xs font-bold uppercase bg-blue-100/80 text-primary px-3.5 py-1.5 rounded-full tracking-wider shadow-3xs">
+              Rigorous Standards
+            </span>
+            <h2 className="text-3xl font-extrabold text-slate-900 font-display">
+              Our Industry Accreditations
+            </h2>
+            <p className="text-slate-500 font-normal">
+              We operate under continuous surveillance and adhere strictly to international public health compliance standards.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {accreditations.map((item, idx) => {
+              const Icon = item.icon;
+              return (
+                <motion.div
+                  key={idx}
+                  whileHover={{ y: -8 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                  className="bg-white p-6 rounded-3xl border border-slate-200/55 shadow-xs flex flex-col justify-between group relative overflow-hidden"
+                >
+                  <div className={`absolute top-0 left-0 h-1 w-full bg-gradient-to-r ${item.color} transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left`} />
+                  <div>
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="p-2.5 bg-slate-50 text-slate-700 rounded-xl group-hover:bg-primary group-hover:text-white transition-all duration-300">
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <span className="text-[10px] font-bold text-primary font-mono tracking-wider bg-blue-50 px-2 py-0.5 rounded">
+                        {item.code}
+                      </span>
+                    </div>
+                    <h4 className="text-base font-bold text-slate-900 font-display mb-2">{item.title}</h4>
+                    <p className="text-slate-500 text-xs leading-relaxed">{item.desc}</p>
+                  </div>
+                  <div className="mt-4 pt-4 border-t border-slate-100 flex items-center gap-1 text-[10px] text-slate-400 font-semibold uppercase tracking-wider">
+                    <CheckCircle className="w-3 h-3 text-emerald-500" />
+                    <span>Verified Active Status</span>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+
+        </div>
+      </section>
+
+      {/* 4. CHRONOLOGICAL TIMELINE SECTION */}
+      <section id="timeline-section" className="py-24 bg-white relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div className="text-center max-w-2xl mx-auto mb-20 space-y-4">
+            <span className="text-xs font-bold uppercase bg-blue-50 text-primary px-3.5 py-1.5 rounded-full tracking-wider shadow-3xs">
               Corporate History
             </span>
-            <h2 className="text-3xl font-bold text-slate-900 font-display">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 font-display">
               Timeline of Sustainable Growth
             </h2>
-            <p className="text-slate-500 text-sm">
+            <p className="text-slate-500 font-normal">
               From our modest founding to operating advanced regional cold depots, we have consistently scaled operations with a commitment to patient safety.
             </p>
           </div>
@@ -189,9 +292,9 @@ export default function About() {
           {/* Timeline Layout */}
           <div className="relative max-w-4xl mx-auto">
             {/* Timeline center line */}
-            <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 bg-slate-200 transform md:-translate-x-1/2" />
+            <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-0.5 bg-slate-200 transform md:-translate-x-1/2" />
 
-            <div className="space-y-12">
+            <div className="space-y-16">
               {timelineEvents.map((ev, index) => {
                 const isEven = index % 2 === 0;
                 return (
@@ -199,22 +302,24 @@ export default function About() {
                     key={ev.year}
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-50px" }}
-                    transition={{ duration: 0.5, delay: index * 0.1 }}
+                    viewport={{ once: true, margin: "-100px" }}
+                    transition={{ duration: 0.6, delay: index * 0.1 }}
                     className={`relative flex flex-col md:flex-row items-start ${
                       isEven ? "md:justify-start" : "md:justify-end"
                     }`}
                   >
-                    {/* Circle Pinpoint */}
-                    <div className="absolute left-4 md:left-1/2 w-4 h-4 rounded-full bg-primary border-4 border-white transform -translate-x-1/2 mt-1.5 z-10 shadow-xs" />
+                    {/* Circle Pinpoint with pulsate ring */}
+                    <div className="absolute left-6 md:left-1/2 w-5 h-5 rounded-full bg-primary border-4 border-white transform -translate-x-1/2 mt-1 z-10 shadow-md">
+                      <div className="absolute -inset-1.5 bg-primary/20 rounded-full animate-ping pointer-events-none" />
+                    </div>
 
                     {/* Content Block */}
-                    <div className={`pl-10 md:pl-0 w-full md:w-[45%] ${isEven ? "md:text-right md:pr-8" : "md:pl-8"}`}>
-                      <span className="inline-block px-3 py-1 bg-blue-50 text-primary text-xs font-bold rounded-lg mb-2">
+                    <div className={`pl-14 md:pl-0 w-full md:w-[45%] ${isEven ? "md:text-right md:pr-10" : "md:pl-10"}`}>
+                      <span className="inline-block px-3 py-1 bg-gradient-to-r from-primary to-blue-600 text-white text-xs font-extrabold rounded-lg mb-3 shadow-xs">
                         {ev.year}
                       </span>
-                      <h4 className="text-lg font-bold text-slate-900 mb-2 font-display">{ev.title}</h4>
-                      <p className="text-slate-600 text-sm leading-relaxed">{ev.description}</p>
+                      <h4 className="text-xl font-bold text-slate-900 mb-2 font-display">{ev.title}</h4>
+                      <p className="text-slate-600 text-sm leading-relaxed font-normal">{ev.description}</p>
                     </div>
                   </motion.div>
                 );
@@ -226,18 +331,19 @@ export default function About() {
       </section>
 
       {/* 5. FUTURE GROWTH & TRUST SECTION */}
-      <section id="future-growth-section" className="py-20 bg-slate-50/50 border-t border-slate-100">
+      <section id="future-growth-section" className="py-24 bg-slate-50 border-t border-slate-200/60 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
             
             {/* Left Column Image */}
             <div className="lg:col-span-5 relative order-last lg:order-first">
-              <div className="relative rounded-2xl overflow-hidden shadow-lg border border-slate-100 bg-white">
+              <div className="absolute -top-4 -right-4 w-24 h-24 bg-primary/10 rounded-full blur-xl pointer-events-none" />
+              <div className="relative rounded-3xl overflow-hidden shadow-xl border border-slate-200/50 bg-white p-2">
                 <img
                   src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=800&q=80"
                   alt="RS Pharma medicine inventory and capsules"
                   referrerPolicy="no-referrer"
-                  className="w-full object-cover aspect-video sm:aspect-4/3"
+                  className="rounded-2xl w-full object-cover aspect-video sm:aspect-4/3 hover:scale-103 transition-transform duration-500"
                   loading="lazy"
                 />
               </div>
@@ -245,36 +351,36 @@ export default function About() {
 
             {/* Right Column Text */}
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-1 px-3 py-1 bg-blue-50 text-primary rounded-full text-xs font-semibold uppercase tracking-wider">
+              <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-blue-50 text-primary rounded-full text-xs font-bold uppercase tracking-wider shadow-3xs">
                 <TrendingUp className="w-3.5 h-3.5" />
                 <span>Our Strategic Future</span>
               </div>
               
-              <h2 className="text-3xl font-bold text-slate-900 tracking-tight font-display">
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-display">
                 Expanding Logistics & Therapeutic Access
               </h2>
               
-              <p className="text-slate-600 leading-relaxed">
+              <p className="text-slate-600 leading-relaxed font-normal">
                 As part of our commitment to sustainable distribution growth, RS Pharma is actively expanding its wholesale infrastructure to meet the demands of advanced personalized medicine, gene-therapy cargo, and complex oncology pharmaceuticals.
               </p>
               
-              <p className="text-slate-600 leading-relaxed">
-                Our strategic plan for the next five years includes acquiring electric-powered cold transport vehicles, integrating zero-loss clean energy at all warehouse hubs, and establishing verified bulk purchasing lanes across European and Asian regulatory centers to combat national medication shortage spikes.
+              <p className="text-slate-600 leading-relaxed font-normal">
+                Our strategic plan for the next five years includes acquiring electric-powered cold transport vehicles, integrating zero-loss clean energy at all warehouse hubs, and establishing verified bulk purchasing lanes across European and Asian regulatory centers to combat medication shortage spikes.
               </p>
 
               {/* Progress Bullet Points */}
-              <div className="space-y-3 pt-2">
-                <div className="flex items-start gap-2 text-sm text-slate-700">
-                  <div className="w-1.5 h-1.5 bg-primary rounded-full mt-2 shrink-0" />
-                  <p><strong className="text-slate-900">Zero-Loss Temperature Depots:</strong> Advanced backup generators in all hubs.</p>
+              <div className="space-y-4 pt-2">
+                <div className="flex items-start gap-3 text-sm text-slate-700 bg-white p-4.5 rounded-2xl border border-slate-200/50 shadow-3xs">
+                  <div className="w-2 h-2 bg-primary rounded-full mt-2 shrink-0 animate-pulse" />
+                  <p className="font-normal"><strong className="text-slate-950 font-bold">Zero-Loss Temperature Depots:</strong> Smart multi-grid continuous power configurations at all storage centers.</p>
                 </div>
-                <div className="flex items-start gap-2 text-sm text-slate-700">
-                  <div className="w-1.5 h-1.5 bg-primary rounded-full mt-2 shrink-0" />
-                  <p><strong className="text-slate-900">Expanding Bio-Similar Pipelines:</strong> Securing trusted distribution rights for new vaccines.</p>
+                <div className="flex items-start gap-3 text-sm text-slate-700 bg-white p-4.5 rounded-2xl border border-slate-200/50 shadow-3xs">
+                  <div className="w-2 h-2 bg-emerald-500 rounded-full mt-2 shrink-0 animate-pulse" />
+                  <p className="font-normal"><strong className="text-slate-950 font-bold">Expanding Bio-Similar Pipelines:</strong> Securing state-approved exclusive distribution of next-generation biologics.</p>
                 </div>
-                <div className="flex items-start gap-2 text-sm text-slate-700">
-                  <div className="w-1.5 h-1.5 bg-primary rounded-full mt-2 shrink-0" />
-                  <p><strong className="text-slate-900">Integrated Client Portal:</strong> Live order updates and regulatory compliance logs.</p>
+                <div className="flex items-start gap-3 text-sm text-slate-700 bg-white p-4.5 rounded-2xl border border-slate-200/50 shadow-3xs">
+                  <div className="w-2 h-2 bg-indigo-500 rounded-full mt-2 shrink-0 animate-pulse" />
+                  <p className="font-normal"><strong className="text-slate-950 font-bold">Traceability Hub:</strong> Empowering purchasing managers with end-to-end electronic DSCA documentation.</p>
                 </div>
               </div>
             </div>
@@ -284,26 +390,28 @@ export default function About() {
       </section>
 
       {/* 6. CTA */}
-      <section className="bg-white py-16 text-center border-t border-slate-100">
+      <section className="bg-white py-20 text-center border-t border-slate-200/60 relative">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 font-display">
+          <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 font-display">
             Ready to Partner with RS Pharma?
           </h3>
-          <p className="text-slate-500 max-w-lg mx-auto text-sm">
+          <p className="text-slate-500 max-w-lg mx-auto text-base font-normal">
             Contact our wholesale procurement office to find out how our customized shipping solutions can benefit your clinic.
           </p>
-          <div>
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-primary hover:bg-primary-hover text-white rounded-xl font-semibold shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer"
-            >
-              <PhoneCall className="w-4 h-4" />
-              <span>Contact Us Today</span>
-            </Link>
+          <div className="pt-2">
+            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} className="inline-block">
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2.5 px-8 py-4.5 bg-gradient-to-r from-primary to-blue-600 hover:from-primary-hover hover:to-blue-700 text-white rounded-2xl font-bold shadow-md shadow-primary/20 transition-all duration-300 cursor-pointer"
+              >
+                <PhoneCall className="w-4 h-4" />
+                <span>Contact Us Today</span>
+              </Link>
+            </motion.div>
           </div>
         </div>
       </section>
 
-    </div>
+    </motion.div>
   );
 }

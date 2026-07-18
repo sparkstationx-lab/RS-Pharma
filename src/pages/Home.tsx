@@ -6,6 +6,8 @@ import Hero from "../components/Hero";
 import WhyChooseUs from "../components/WhyChooseUs";
 import CTA from "../components/CTA";
 import ValueCard from "../components/ValueCard";
+import TrustedBy from "../components/TrustedBy";
+import FAQSection from "../components/FAQSection";
 
 const companyValues = [
   {
@@ -37,10 +39,20 @@ const companyValues = [
 
 export default function Home() {
   return (
-    <div id="home-page-container" className="space-y-0">
+    <motion.div
+      id="home-page-container"
+      initial={{ opacity: 0, y: 15 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -15 }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
+      className="space-y-0"
+    >
       
       {/* 1. HERO SECTION */}
       <Hero />
+
+      {/* 1.5 TRUSTED BY SECTION */}
+      <TrustedBy />
 
       {/* 2. ABOUT PREVIEW SECTION */}
       <section id="about-preview-section" className="py-20 bg-white">
@@ -138,9 +150,12 @@ export default function Home() {
         </div>
       </section>
 
+      {/* 4.5 FAQ SECTION */}
+      <FAQSection />
+
       {/* 5. CTA SECTION */}
       <CTA />
 
-    </div>
+    </motion.div>
   );
 }

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Phone, Mail, MapPin, Clock, HelpCircle, ChevronDown, CheckCircle2, Globe } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, HelpCircle, ChevronDown, CheckCircle2, Globe, Sparkles } from "lucide-react";
 import InfoCard from "../components/InfoCard";
 import ContactForm from "../components/ContactForm";
 
@@ -73,21 +73,32 @@ export default function Contact() {
   };
 
   return (
-    <div id="contact-page-container" className="space-y-0">
+    <motion.div
+      id="contact-page-container"
+      initial={{ opacity: 0, y: 15 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -15 }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
+      className="space-y-0"
+    >
       
       {/* 1. HERO SECTION */}
-      <section className="relative pt-32 pb-16 md:pt-40 md:pb-24 overflow-hidden bg-slate-900 text-white">
-        <div className="absolute inset-0 bg-radial-gradient from-blue-900/40 via-transparent to-transparent pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-full h-12 bg-gradient-to-t from-[#fcfdfe] to-transparent pointer-events-none" />
+      <section className="relative pt-36 pb-20 md:pt-44 md:pb-28 overflow-hidden bg-gradient-to-tr from-slate-950 via-blue-950 to-indigo-950 text-white">
+        <motion.div 
+          animate={{ scale: [1, 1.12, 1], opacity: [0.1, 0.22, 0.1] }}
+          transition={{ duration: 12, repeat: Infinity }}
+          className="absolute inset-0 bg-radial-gradient from-blue-500/25 via-transparent to-transparent pointer-events-none" 
+        />
+        <div className="absolute bottom-0 left-0 w-full h-16 bg-gradient-to-t from-slate-50 to-transparent pointer-events-none" />
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center max-w-2xl">
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-xs font-semibold uppercase tracking-wider mb-4"
+            className="inline-flex items-center gap-2 px-4 py-1.5 bg-white/10 backdrop-blur-xs text-blue-200 rounded-full text-xs font-bold uppercase tracking-wider mb-6 border border-white/5"
           >
-            <Globe className="w-3.5 h-3.5" />
+            <Globe className="w-3.5 h-3.5 text-blue-300" />
             <span>Connect Worldwide</span>
           </motion.div>
           
@@ -95,7 +106,7 @@ export default function Contact() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-4xl sm:text-5xl font-bold tracking-tight mb-4 font-display"
+            className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-6 font-display text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-blue-100"
           >
             Get in Touch
           </motion.h1>
@@ -104,7 +115,7 @@ export default function Contact() {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-slate-300 text-base md:text-lg font-light leading-relaxed"
+            className="text-slate-300 text-lg md:text-xl font-normal leading-relaxed"
           >
             Contact our dedicated clinical logisticians and account executives for procurement inquiries, partnership proposals, and supply-chain logistics.
           </motion.p>
@@ -112,7 +123,7 @@ export default function Contact() {
       </section>
 
       {/* 2. CONTACT INFORMATION CARDS */}
-      <section id="contact-info-cards" className="py-12 bg-[#fcfdfe]">
+      <section id="contact-info-cards" className="py-16 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {contactCards.map((card, idx) => (
@@ -131,9 +142,9 @@ export default function Contact() {
       </section>
 
       {/* 3. CONTACT FORM & DISTRIBUTION MAP SPLIT */}
-      <section id="contact-main-section" className="py-16 bg-[#fcfdfe] border-t border-slate-100">
+      <section id="contact-main-section" className="py-24 bg-white border-t border-slate-200/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
             
             {/* Left Side: Contact Form Component */}
             <div className="lg:col-span-7">
@@ -142,14 +153,15 @@ export default function Contact() {
 
             {/* Right Side: Google Maps Placeholder / Custom Map Graphic */}
             <div className="lg:col-span-5 space-y-6" id="distribution-map">
-              <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-xs">
-                <h3 className="text-xl font-bold text-slate-900 mb-3 font-display">Distribution Coverage Map</h3>
-                <p className="text-slate-500 text-sm mb-6">
+              <div className="bg-white p-8 rounded-3xl border border-slate-200/55 shadow-md shadow-slate-100/50 relative overflow-hidden group">
+                <div className="absolute top-0 left-0 h-1.5 w-full bg-gradient-to-r from-primary to-blue-500" />
+                <h3 className="text-2xl font-extrabold text-slate-900 mb-3 font-display">Distribution Coverage Map</h3>
+                <p className="text-slate-500 text-sm mb-6 leading-relaxed">
                   Our main logistics warehouse coordinates shipments across North America, utilizing air freight lanes for global clinical partners.
                 </p>
 
                 {/* Styled Map Graphic Placeholders */}
-                <div className="relative bg-slate-950 rounded-xl overflow-hidden aspect-square flex flex-col justify-between p-6 shadow-inner border border-slate-800">
+                <div className="relative bg-slate-950 rounded-2xl overflow-hidden aspect-square flex flex-col justify-between p-6 shadow-inner border border-slate-800">
                   {/* Digital global distribution grid representation */}
                   <div className="absolute inset-0 opacity-15 pointer-events-none">
                     <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
@@ -164,7 +176,7 @@ export default function Contact() {
                   <div className="absolute top-[40%] left-[30%] text-center">
                     <span className="absolute inline-flex h-4 w-4 rounded-full bg-primary animate-ping opacity-75" />
                     <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-primary border-2 border-white" />
-                    <span className="block text-[9px] font-bold text-white mt-1 uppercase tracking-wider bg-slate-900/90 px-1 py-0.5 rounded">HQ Depot (IL)</span>
+                    <span className="block text-[9px] font-bold text-white mt-1 uppercase tracking-wider bg-slate-900/95 px-2 py-0.5 rounded shadow-sm">HQ Depot (IL)</span>
                   </div>
 
                   <div className="absolute top-[65%] left-[45%] text-center">
@@ -189,22 +201,22 @@ export default function Contact() {
 
                   {/* Header/Footer labels in map */}
                   <div className="relative z-10 flex items-center justify-between">
-                    <span className="text-[10px] bg-emerald-500/20 text-emerald-300 px-2.5 py-1 rounded-full font-bold uppercase tracking-wider flex items-center gap-1.5 border border-emerald-500/30">
+                    <span className="text-[10px] bg-emerald-500/20 text-emerald-300 px-3 py-1 rounded-full font-bold uppercase tracking-wider flex items-center gap-1.5 border border-emerald-500/30 backdrop-blur-xs">
                       <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse" />
                       All Hubs Operational
                     </span>
                   </div>
 
-                  <div className="relative z-10 bg-slate-900/90 border border-slate-800 p-3 rounded-lg backdrop-blur-xs text-xs text-slate-400 space-y-1.5">
+                  <div className="relative z-10 bg-slate-900/90 border border-slate-800 p-4 rounded-xl backdrop-blur-xs text-xs text-slate-400 space-y-1.5">
                     <p className="font-bold text-white text-xs font-display">Logistics Information</p>
                     <p className="text-[11px]">Primary Dispatch: Chicago O&apos;Hare Int&apos;l Cargo Terminal</p>
-                    <p className="text-[11px] text-primary">GPS Monitored Vans: Active Cold-Chain Tracking</p>
+                    <p className="text-[11px] text-primary font-semibold">GPS Monitored Vans: Active Cold-Chain Tracking</p>
                   </div>
                 </div>
 
-                <div className="mt-4 flex items-center gap-2.5 text-xs text-slate-500 bg-slate-50 p-3 rounded-xl border border-slate-100">
+                <div className="mt-6 flex items-center gap-3 text-xs text-slate-600 bg-slate-50 p-4 rounded-2xl border border-slate-200/50">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Licensed to dispatch to clinics across all 50 states.</span>
+                  <span className="font-normal">Licensed to dispatch to clinics across all 50 states.</span>
                 </div>
               </div>
             </div>
@@ -214,18 +226,21 @@ export default function Contact() {
       </section>
 
       {/* 4. FAQ SECTION */}
-      <section id="faq-section" className="py-20 bg-slate-50/50 border-t border-slate-100">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="faq-section" className="py-24 bg-slate-50 border-t border-slate-200/50 relative overflow-hidden">
+        {/* Background Decorative Element */}
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808005_1px,transparent_1px),linear-gradient(to_bottom,#80808005_1px,transparent_1px)] bg-[size:30px_30px] pointer-events-none" />
+        
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           
           <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-50 text-primary rounded-full text-xs font-semibold uppercase tracking-wider">
-              <HelpCircle className="w-3.5 h-3.5" />
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-blue-50 text-primary rounded-full text-xs font-bold uppercase tracking-wider shadow-3xs">
+              <HelpCircle className="w-3.5 h-3.5 text-blue-600 animate-pulse" />
               <span>Sourcing & Ordering FAQs</span>
             </div>
-            <h2 className="text-3xl font-bold text-slate-900 tracking-tight font-display">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-display">
               Frequently Asked Inquiries
             </h2>
-            <p className="text-slate-500 text-sm">
+            <p className="text-slate-500 font-normal">
               Review answers to our most common questions regarding cold-chain operations, licensing validation, and shipping standards.
             </p>
           </div>
@@ -238,15 +253,15 @@ export default function Contact() {
                 <div
                   key={faq.id}
                   id={`faq-item-${faq.id}`}
-                  className="bg-white rounded-xl border border-slate-100 overflow-hidden shadow-xs hover:shadow-sm transition-shadow duration-300"
+                  className="bg-white rounded-3xl border border-slate-200/60 overflow-hidden shadow-sm hover:shadow-md transition-all duration-300"
                 >
                   <button
                     onClick={() => toggleFaq(faq.id)}
-                    className="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-semibold text-slate-800 hover:text-primary transition-colors focus:outline-none"
+                    className="w-full px-7 py-5.5 text-left flex items-center justify-between gap-4 font-bold text-slate-800 hover:text-primary transition-colors focus:outline-none"
                   >
-                    <span className="font-display text-sm md:text-base">{faq.question}</span>
+                    <span className="font-display text-sm md:text-base leading-snug">{faq.question}</span>
                     <ChevronDown
-                      className={`w-5 h-5 text-slate-400 shrink-0 transform transition-transform duration-350 ${
+                      className={`w-5 h-5 text-slate-400 shrink-0 transform transition-transform duration-300 ${
                         isSelected ? "rotate-180 text-primary" : ""
                       }`}
                     />
@@ -258,9 +273,9 @@ export default function Contact() {
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.25, ease: "easeInOut" }}
+                        transition={{ duration: 0.3, ease: "easeInOut" }}
                       >
-                        <div className="px-6 pb-6 pt-1 text-slate-600 text-sm leading-relaxed border-t border-slate-50">
+                        <div className="px-7 pb-6 pt-1 text-slate-600 text-sm leading-relaxed border-t border-slate-100 font-normal">
                           {faq.answer}
                         </div>
                       </motion.div>
@@ -274,6 +289,6 @@ export default function Contact() {
         </div>
       </section>
 
-    </div>
+    </motion.div>
   );
 }

@@ -6,75 +6,87 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer id="main-footer" className="bg-slate-900 text-slate-300 border-t border-slate-800">
+    <footer id="main-footer" className="bg-gradient-to-b from-slate-950 to-slate-900 text-slate-300 border-t border-slate-800 relative overflow-hidden">
+      
       {/* Top Value Banner */}
-      <div className="bg-slate-950/40 border-b border-slate-800 py-6">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
-          <div className="flex items-center gap-3">
-            <ShieldCheck className="w-6 h-6 text-primary shrink-0" />
-            <p className="text-sm font-medium text-slate-200">
-              Licensed Pharmaceutical Wholesaler & Distributor
-            </p>
+      <div className="bg-slate-950/65 border-b border-slate-800/80 py-8 relative">
+        <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+          <div className="flex items-center gap-4 bg-slate-900/40 p-4 rounded-2xl border border-white/5 shadow-inner">
+            <div className="p-2.5 bg-blue-500/10 text-primary rounded-xl shrink-0">
+              <ShieldCheck className="w-6 h-6 shrink-0" />
+            </div>
+            <div>
+              <p className="text-sm font-bold text-slate-100 font-display">Licensed Wholesale Distributor</p>
+              <p className="text-xs text-slate-400 mt-0.5">Compliant with FDA, WHO-GDP, and DSCSA requirements.</p>
+            </div>
           </div>
-          <div className="flex items-center gap-3">
-            <HeartPulse className="w-6 h-6 text-primary shrink-0" />
-            <p className="text-sm font-medium text-slate-200">
-              Providing High-Quality FDA-Approved Therapeutics
-            </p>
+          <div className="flex items-center gap-4 bg-slate-900/40 p-4 rounded-2xl border border-white/5 shadow-inner">
+            <div className="p-2.5 bg-blue-500/10 text-primary rounded-xl shrink-0">
+              <HeartPulse className="w-6 h-6 shrink-0" />
+            </div>
+            <div>
+              <p className="text-sm font-bold text-slate-100 font-display">FDA-Approved Therapeutics</p>
+              <p className="text-xs text-slate-400 mt-0.5">Ensuring supply-chain transparency and authentic medicine distribution.</p>
+            </div>
           </div>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+          
           {/* Logo & Intro */}
-          <div className="space-y-4">
-            <Link to="/" className="flex items-center gap-2 group cursor-pointer">
-              <div className="w-9 h-9 rounded-lg bg-primary flex items-center justify-center text-white">
-                <Activity className="w-4.5 h-4.5" />
+          <div className="space-y-5">
+            <Link to="/" className="flex items-center gap-2.5 group cursor-pointer">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary to-blue-500 flex items-center justify-center text-white shadow-md shadow-primary/25">
+                <Activity className="w-5 h-5" />
               </div>
-              <span className="font-display font-bold text-lg tracking-tight text-white group-hover:text-primary transition-colors duration-200">
+              <span className="font-display font-black text-xl tracking-tight text-white group-hover:text-primary transition-colors duration-200">
                 RS Pharma
               </span>
             </Link>
-            <p className="text-sm text-slate-400 leading-relaxed">
+            <p className="text-sm text-slate-400 leading-relaxed font-normal">
               Delivering high-quality medicines and essential medical products with efficiency, absolute integrity, and pharmaceutical excellence.
             </p>
           </div>
 
           {/* Quick Links */}
-          <div className="space-y-4">
-            <h4 className="text-sm font-bold uppercase tracking-wider text-white font-display">
+          <div className="space-y-5">
+            <h4 className="text-sm font-bold uppercase tracking-wider text-slate-100 font-display">
               Quick Links
             </h4>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-3.5 text-sm">
               <li>
-                <Link to="/" className="hover:text-primary transition-colors duration-200">
-                  Home
+                <Link to="/" className="text-slate-400 hover:text-primary transition-colors duration-200 flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-primary/40" />
+                  <span>Home</span>
                 </Link>
               </li>
               <li>
-                <Link to="/about" className="hover:text-primary transition-colors duration-200">
-                  About RS Pharma
+                <Link to="/about" className="text-slate-400 hover:text-primary transition-colors duration-200 flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-primary/40" />
+                  <span>About RS Pharma</span>
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="hover:text-primary transition-colors duration-200">
-                  Contact & Inquiries
+                <Link to="/contact" className="text-slate-400 hover:text-primary transition-colors duration-200 flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-primary/40" />
+                  <span>Contact & Inquiries</span>
                 </Link>
               </li>
             </ul>
           </div>
 
           {/* Contact details */}
-          <div className="space-y-4">
-            <h4 className="text-sm font-bold uppercase tracking-wider text-white font-display">
+          <div className="space-y-5">
+            <h4 className="text-sm font-bold uppercase tracking-wider text-slate-100 font-display">
               Contact Details
             </h4>
-            <ul className="space-y-3 text-sm">
+            <ul className="space-y-4 text-sm">
               <li className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                <span className="text-slate-400">
+                <span className="text-slate-400 leading-relaxed">
                   782 Medical Center Plaza, Suite 400, Chicago, IL 60611
                 </span>
               </li>
@@ -94,23 +106,23 @@ export default function Footer() {
           </div>
 
           {/* Business Hours */}
-          <div className="space-y-4">
-            <h4 className="text-sm font-bold uppercase tracking-wider text-white font-display">
+          <div className="space-y-5">
+            <h4 className="text-sm font-bold uppercase tracking-wider text-slate-100 font-display">
               Business Hours
             </h4>
-            <ul className="space-y-3 text-sm">
+            <ul className="space-y-4 text-sm">
               <li className="flex items-start gap-3">
                 <Clock className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-slate-200 font-medium">Monday &ndash; Friday</p>
-                  <p className="text-slate-400 text-xs mt-0.5">8:00 AM &ndash; 6:00 PM CST</p>
+                  <p className="text-slate-200 font-bold">Monday &ndash; Friday</p>
+                  <p className="text-slate-400 text-xs mt-1">8:00 AM &ndash; 6:00 PM CST</p>
                 </div>
               </li>
               <li className="flex items-start gap-3">
-                <Clock className="w-5 h-5 text-slate-600 shrink-0 mt-0.5" />
+                <Clock className="w-5 h-5 text-slate-700 shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-slate-500 font-medium">Saturday &ndash; Sunday</p>
-                  <p className="text-slate-500 text-xs mt-0.5">Closed (Emergency Only)</p>
+                  <p className="text-slate-500 font-bold">Saturday &ndash; Sunday</p>
+                  <p className="text-slate-500 text-xs mt-1">Closed (Emergency Only)</p>
                 </div>
               </li>
             </ul>
@@ -118,12 +130,12 @@ export default function Footer() {
         </div>
 
         {/* Bottom Block */}
-        <div className="mt-12 pt-8 border-t border-slate-800 text-center text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="mt-16 pt-8 border-t border-slate-800/60 text-center text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p>
             &copy; {currentYear} RS Pharma. All rights reserved.
           </p>
-          <p className="text-slate-600">
-            Pharmaceutical Distributor License No: Wholesale-819-A
+          <p className="text-slate-500 bg-slate-900 px-3.5 py-1.5 rounded-full border border-white/5">
+            Pharmaceutical Distributor License No: <span className="font-mono text-slate-300 font-bold">Wholesale-819-A</span>
           </p>
         </div>
       </div>

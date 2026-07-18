@@ -5,47 +5,65 @@ import { MessageSquare, ArrowRight, Phone } from "lucide-react";
 
 export default function CTA() {
   return (
-    <section id="cta-banner" className="py-16 md:py-20 bg-white">
+    <section id="cta-banner" className="py-20 md:py-24 bg-white relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="relative bg-gradient-to-r from-blue-900 to-slate-900 rounded-3xl p-8 md:p-12 lg:p-16 text-white overflow-hidden shadow-xl"
+          transition={{ duration: 0.8 }}
+          className="relative bg-gradient-to-tr from-slate-950 via-blue-950 to-indigo-950 rounded-3xl p-8 md:p-14 lg:p-20 text-white overflow-hidden shadow-2xl shadow-blue-950/20"
         >
-          {/* Subtle background circles */}
-          <div className="absolute top-0 right-0 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl" />
-          <div className="absolute -bottom-10 -left-10 w-60 h-60 bg-blue-600/10 rounded-full blur-2xl" />
+          {/* Subtle animated background circles */}
+          <motion.div 
+            animate={{ 
+              scale: [1, 1.2, 1],
+              opacity: [0.15, 0.25, 0.15]
+            }}
+            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute -top-12 -right-12 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl pointer-events-none" 
+          />
+          <motion.div 
+            animate={{ 
+              scale: [1, 1.15, 1],
+              opacity: [0.1, 0.2, 0.1]
+            }}
+            transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute -bottom-20 -left-20 w-80 h-80 bg-indigo-500/25 rounded-full blur-3xl pointer-events-none" 
+          />
 
-          <div className="relative z-10 max-w-3xl space-y-6">
-            <span className="inline-block px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-xs font-bold tracking-wider uppercase">
+          <div className="relative z-10 max-w-3xl space-y-6 text-left">
+            <span className="inline-block px-4 py-1.5 bg-white/10 backdrop-blur-xs text-blue-200 rounded-full text-xs font-bold tracking-wider uppercase border border-white/5">
               Join Our Global Network
             </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight font-display">
-              Need a Trusted Pharmaceutical Supplier?
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight font-display bg-clip-text bg-gradient-to-r from-white via-slate-100 to-blue-100">
+              Need a Trusted Pharmaceutical Partner?
             </h2>
-            <p className="text-blue-100 text-lg max-w-2xl font-light leading-relaxed">
-              We coordinate supply chains for global clinics, hospitals, and pharmacies. Get in touch with our team today to establish a wholesale account or request bulk product quotations.
+            <p className="text-blue-100/90 text-lg max-w-2xl font-normal leading-relaxed">
+              We coordinate robust supply chains for global clinics, hospitals, and pharmacies. Get in touch with our team today to establish a wholesale account or request bulk product quotations.
             </p>
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-4">
-              <Link
-                to="/contact"
-                className="px-8 py-4 bg-primary hover:bg-primary-hover text-white font-semibold rounded-xl text-sm transition-all duration-200 flex items-center justify-center gap-2 shadow-md cursor-pointer hover:-translate-y-0.5"
-              >
-                <MessageSquare className="w-4 h-4" />
-                <span>Contact Our Sourcing Team</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-6">
+              <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+                <Link
+                  to="/contact"
+                  className="px-8 py-4.5 bg-gradient-to-r from-primary to-blue-600 hover:from-primary-hover hover:to-blue-700 text-white font-bold rounded-2xl text-sm transition-all duration-300 flex items-center justify-center gap-2.5 shadow-md shadow-primary/20 cursor-pointer"
+                >
+                  <MessageSquare className="w-4 h-4" />
+                  <span>Contact Our Sourcing Team</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </motion.div>
               
-              <a
-                href="tel:+15550192834"
-                className="px-6 py-4 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-xl text-sm border border-white/10 transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer hover:-translate-y-0.5"
-              >
-                <Phone className="w-4 h-4" />
-                <span>Call Directly: +1 (555) 019-2834</span>
-              </a>
+              <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+                <a
+                  href="tel:+15550192834"
+                  className="px-8 py-4.5 bg-white/10 hover:bg-white/15 text-white font-bold rounded-2xl text-sm border border-white/15 transition-all duration-300 flex items-center justify-center gap-2.5 cursor-pointer backdrop-blur-xs"
+                >
+                  <Phone className="w-4 h-4" />
+                  <span>Call Directly: +1 (555) 019-2834</span>
+                </a>
+              </motion.div>
             </div>
           </div>
         </motion.div>
