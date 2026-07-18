@@ -54,7 +54,7 @@ export default function FloatingButtons() {
       {/* 2. FLOATING CALL BUTTON (MOBILE-ONLY) */}
       <motion.a
         id="mobile-floating-call-btn"
-        href="tel:+15550192834"
+        href="tel:+918810660831"
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
         className="md:hidden flex items-center gap-2 px-5 py-3.5 bg-gradient-to-r from-primary to-blue-600 text-white rounded-full shadow-xl hover:from-primary-hover hover:to-blue-700 shadow-primary/20 cursor-pointer pointer-events-auto hover:-translate-y-1 active:translate-y-0 transition-all duration-300"
@@ -89,7 +89,7 @@ export default function FloatingButtons() {
         {/* WhatsApp Button */}
         <motion.a
           id="floating-whatsapp-btn"
-          href="https://wa.me/919999999999"
+          href="https://wa.me/918810660831"
           target="_blank"
           rel="noopener noreferrer"
           onMouseEnter={() => setShowTooltip(true)}

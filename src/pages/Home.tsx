@@ -6,7 +6,6 @@ import Hero from "../components/Hero";
 import WhyChooseUs from "../components/WhyChooseUs";
 import CTA from "../components/CTA";
 import ValueCard from "../components/ValueCard";
-import TrustedBy from "../components/TrustedBy";
 import FAQSection from "../components/FAQSection";
 
 const companyValues = [
@@ -25,16 +24,6 @@ const companyValues = [
     title: "Trust",
     description: "Building long-term supply resilience for medical clinics is our priority. We maintain absolute transparency in origin sourcing and pricing structures.",
   },
-  {
-    icon: Zap,
-    title: "Innovation",
-    description: "By integrating automated dispatch logging and temperature-tracking cold chains, we introduce digital security into traditional pharmaceutical supply.",
-  },
-  {
-    icon: RefreshCw,
-    title: "Customer First",
-    description: "Every hospital ward, clinic, and community pharmacy receives custom-tailored dispatch priority, emergency shipping queues, and dedicated assistance.",
-  },
 ];
 
 export default function Home() {
@@ -51,9 +40,6 @@ export default function Home() {
       {/* 1. HERO SECTION */}
       <Hero />
 
-      {/* 1.5 TRUSTED BY SECTION */}
-      <TrustedBy />
-
       {/* 2. ABOUT PREVIEW SECTION */}
       <section id="about-preview-section" className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -64,7 +50,7 @@ export default function Home() {
               <div className="absolute top-4 left-4 right-4 bottom-4 border border-primary/20 rounded-2xl transform translate-x-4 translate-y-4 pointer-events-none" />
               <div className="relative rounded-2xl overflow-hidden shadow-xl bg-slate-100 aspect-4/3 group">
                 <img
-                  src="https://images.unsplash.com/photo-1579165466521-35b3173ec716?auto=format&fit=crop&w=800&q=80"
+                  src="https://images.unsplash.com/photo-1584017911766-d451b3d0e843?auto=format&fit=crop&w=800&q=80"
                   alt="RS Pharma modern sterile laboratory equipment"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-700"
@@ -130,12 +116,12 @@ export default function Home() {
               Our Core Principles
             </h2>
             <p className="text-slate-600">
-              Our daily choices are guided by five fundamental values that protect patients, honor partner contracts, and maintain clinical standard guidelines.
+              Our daily choices are guided by three fundamental values that protect patients, honor partner contracts, and maintain clinical standard guidelines.
             </p>
           </div>
 
           {/* Value Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {companyValues.map((val, index) => (
               <ValueCard
                 key={val.title}

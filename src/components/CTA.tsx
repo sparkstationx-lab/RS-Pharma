@@ -57,11 +57,11 @@ export default function CTA() {
               
               <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
                 <a
-                  href="tel:+15550192834"
+                  href="tel:+918810660831"
                   className="px-8 py-4.5 bg-white/10 hover:bg-white/15 text-white font-bold rounded-2xl text-sm border border-white/15 transition-all duration-300 flex items-center justify-center gap-2.5 cursor-pointer backdrop-blur-xs"
                 >
                   <Phone className="w-4 h-4" />
-                  <span>Call Directly: +1 (555) 019-2834</span>
+                  <span>Call Directly: +91 88106 60831</span>
                 </a>
               </motion.div>
             </div>

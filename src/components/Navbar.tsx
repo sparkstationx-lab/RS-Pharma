@@ -48,10 +48,10 @@ export default function Navbar() {
     <>
       <nav
         id="main-navbar"
-        className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
+        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
           scrolled
-            ? "bg-white/80 backdrop-blur-lg shadow-sm border-b border-slate-100/80 py-3"
-            : "bg-transparent py-6"
+            ? "bg-[#09284e] shadow-lg border-b border-white/10 py-3"
+            : "bg-[#09284e] border-b border-white/5 py-4"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -70,17 +70,17 @@ export default function Navbar() {
                 <Activity className="w-5 h-5 animate-pulse" />
               </motion.div>
               <div className="flex flex-col">
-                <span className="font-display font-bold text-xl tracking-tight text-slate-900 group-hover:text-primary transition-colors duration-300">
+                <span className="font-display font-bold text-xl tracking-tight text-white group-hover:text-blue-300 transition-colors duration-300">
                   RS Pharma
                 </span>
-                <span className="text-[10px] text-slate-500 font-bold tracking-wider uppercase -mt-0.5">
+                <span className="text-[10px] text-slate-300 font-bold tracking-wider uppercase -mt-0.5">
                   Healthcare Distribution
                 </span>
               </div>
             </Link>
 
             {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center gap-1.5 bg-slate-100/60 p-1.5 rounded-full border border-slate-200/50">
+            <div className="hidden md:flex items-center gap-1.5 bg-white/5 p-1.5 rounded-full border border-white/10">
               {navItems.map((item) => (
                 <Link
                   key={item.name}
@@ -88,15 +88,15 @@ export default function Navbar() {
                   to={item.path}
                   className={`relative px-5 py-2 text-sm font-semibold tracking-wide rounded-full transition-all duration-300 ${
                     isActive(item.path)
-                      ? "text-primary font-bold shadow-xs"
-                      : "text-slate-600 hover:text-slate-900 hover:bg-white/40"
+                      ? "text-white font-bold shadow-xs"
+                      : "text-slate-200 hover:text-white hover:bg-white/5"
                   }`}
                 >
                   <span className="relative z-10">{item.name}</span>
                   {isActive(item.path) && (
                     <motion.div
                       layoutId="activeNavIndicator"
-                      className="absolute inset-0 bg-white rounded-full border border-slate-200/50 shadow-xs"
+                      className="absolute inset-0 bg-blue-600/30 rounded-full border border-blue-500/30 shadow-inner"
                       transition={{ type: "spring", stiffness: 350, damping: 25 }}
                     />
                   )}
@@ -108,10 +108,10 @@ export default function Navbar() {
             <div className="hidden md:flex items-center">
               <motion.a
                 id="navbar-call-now-button"
-                href="tel:+15550192834"
+                href="tel:+918810660831"
                 whileHover={{ scale: 1.03, y: -2 }}
                 whileTap={{ scale: 0.97 }}
-                className="px-5 py-2.5 bg-gradient-to-r from-primary to-blue-600 hover:from-primary-hover hover:to-blue-700 text-white rounded-full text-xs font-bold shadow-sm hover:shadow-md hover:shadow-primary/10 transition-all duration-300 flex items-center gap-2 cursor-pointer"
+                className="px-5 py-2.5 bg-gradient-to-r from-primary to-blue-600 hover:from-primary-hover hover:to-blue-700 text-white rounded-full text-xs font-bold shadow-md hover:shadow-lg hover:shadow-primary/20 transition-all duration-300 flex items-center gap-2 cursor-pointer"
               >
                 <Phone className="w-3.5 h-3.5" />
                 <span>Call Now</span>
@@ -123,7 +123,7 @@ export default function Navbar() {
               <button
                 id="mobile-menu-toggle-btn"
                 onClick={() => setIsOpen(!isOpen)}
-                className="p-2 rounded-xl text-slate-600 hover:text-primary hover:bg-slate-100/80 transition-all duration-200 focus:outline-none"
+                className="p-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition-all duration-200 focus:outline-none"
                 aria-label="Toggle navigation menu"
               >
                 {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -141,7 +141,7 @@ export default function Navbar() {
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.3, ease: "easeInOut" }}
-              className="md:hidden bg-white/95 backdrop-blur-md border-b border-slate-100 overflow-hidden shadow-xl"
+              className="md:hidden bg-[#09284e] border-t border-white/10 overflow-hidden shadow-xl"
             >
               <div className="px-4 pt-2 pb-6 space-y-2">
                 {navItems.map((item) => (
@@ -150,21 +150,21 @@ export default function Navbar() {
                     to={item.path}
                     className={`flex items-center justify-between px-5 py-3.5 rounded-2xl text-base font-bold transition-all duration-300 ${
                       isActive(item.path)
-                        ? "bg-blue-50 text-primary shadow-xs"
-                        : "text-slate-700 hover:bg-slate-50 hover:text-primary"
+                        ? "bg-blue-600/30 text-white border border-blue-500/20 shadow-xs"
+                        : "text-slate-200 hover:bg-white/5 hover:text-white"
                     }`}
                   >
                     <span>{item.name}</span>
                     <ChevronRight className={`w-4 h-4 transition-transform duration-300 ${isActive(item.path) ? "translate-x-1" : "opacity-0"}`} />
                   </Link>
                 ))}
-                <div className="pt-4 px-4 border-t border-slate-100/60">
+                <div className="pt-4 px-4 border-t border-white/10">
                   <a
-                    href="tel:+15550192834"
+                    href="tel:+918810660831"
                     className="w-full py-4 bg-gradient-to-r from-primary to-blue-600 hover:from-primary-hover hover:to-blue-700 text-white rounded-2xl text-sm font-bold flex items-center justify-center gap-2 shadow-md transition-all duration-300"
                   >
                     <Phone className="w-4 h-4" />
-                    <span>Call Now: +1 (555) 019-2834</span>
+                    <span>Call Now: +91 88106 60831</span>
                   </a>
                 </div>
               </div>

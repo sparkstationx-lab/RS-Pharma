@@ -87,19 +87,23 @@ export default function Footer() {
               <li className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                 <span className="text-slate-400 leading-relaxed">
-                  782 Medical Center Plaza, Suite 400, Chicago, IL 60611
+                  Plot No. 389, Ground Floor,<br />
+                  Vinay Nagar Sector 2A,<br />
+                  Near Urwai Gate,<br />
+                  Ahukhana Kalan, Lashkar,<br />
+                  Gwalior, Madhya Pradesh 474012, India
                 </span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="w-5 h-5 text-primary shrink-0" />
-                <a href="tel:+15550192834" className="text-slate-400 hover:text-primary transition-colors">
-                  +1 (555) 019-2834
+                <a href="tel:+918810660831" className="text-slate-400 hover:text-primary transition-colors">
+                  +91 88106 60831
                 </a>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="w-5 h-5 text-primary shrink-0" />
-                <a href="mailto:info@rspharma-dist.com" className="text-slate-400 hover:text-primary transition-colors">
-                  info@rspharma-dist.com
+                <a href="mailto:sales@rspharmaindia.com" className="text-slate-400 hover:text-primary transition-colors">
+                  sales@rspharmaindia.com
                 </a>
               </li>
             </ul>

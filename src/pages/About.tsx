@@ -159,7 +159,7 @@ export default function About() {
               <div className="absolute -bottom-4 -right-4 w-32 h-32 bg-blue-400/10 rounded-full blur-2xl pointer-events-none" />
               <div className="relative rounded-3xl overflow-hidden shadow-xl border border-slate-200/65 bg-white p-2">
                 <img
-                  src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80"
+                  src="https://images.unsplash.com/photo-1532187643603-ba119ca4109e?auto=format&fit=crop&w=800&q=80"
                   alt="RS Pharma research analyst working in safe medical environment"
                   referrerPolicy="no-referrer"
                   className="rounded-2xl w-full object-cover aspect-square hover:scale-103 transition-transform duration-500"
@@ -340,7 +340,7 @@ export default function About() {
               <div className="absolute -top-4 -right-4 w-24 h-24 bg-primary/10 rounded-full blur-xl pointer-events-none" />
               <div className="relative rounded-3xl overflow-hidden shadow-xl border border-slate-200/50 bg-white p-2">
                 <img
-                  src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=800&q=80"
+                  src="https://images.unsplash.com/photo-1607619056574-7b8d304f3c6f?auto=format&fit=crop&w=800&q=80"
                   alt="RS Pharma medicine inventory and capsules"
                   referrerPolicy="no-referrer"
                   className="rounded-2xl w-full object-cover aspect-video sm:aspect-4/3 hover:scale-103 transition-transform duration-500"

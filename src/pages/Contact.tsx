@@ -8,28 +8,33 @@ const contactCards = [
   {
     icon: Phone,
     title: "Phone Inquiries",
-    details: ["Wholesale Desk: +1 (555) 019-2834", "Procurement Desk: +1 (555) 019-2835"],
+    details: ["Wholesale Desk: +91 88106 60831", "Sourcing Support: +91 88106 60831"],
     actionLabel: "Call Sourcing Desk",
-    actionHref: "tel:+15550192834",
+    actionHref: "tel:+918810660831",
   },
   {
     icon: Mail,
     title: "Email Channels",
-    details: ["Sales: sales@rspharma-dist.com", "Support: info@rspharma-dist.com"],
+    details: ["Sales: sales@rspharmaindia.com", "Support: sales@rspharmaindia.com"],
     actionLabel: "Send Email Proposal",
-    actionHref: "mailto:sales@rspharma-dist.com",
+    actionHref: "mailto:sales@rspharmaindia.com",
   },
   {
     icon: MapPin,
     title: "Corporate Headquarters",
-    details: ["782 Medical Center Plaza", "Suite 400", "Chicago, IL 60611"],
+    details: [
+      "Plot No. 389, Ground Floor,",
+      "Vinay Nagar Sector 2A, Near Urwai Gate,",
+      "Ahukhana Kalan, Lashkar,",
+      "Gwalior, Madhya Pradesh 474012, India"
+    ],
     actionLabel: "Find on Map",
     actionHref: "#distribution-map",
   },
   {
     icon: Clock,
     title: "Working Hours",
-    details: ["Monday – Friday: 8:00 AM – 6:00 PM CST", "Saturday – Sunday: Closed", "Emergency: 24/7 Hotlines Active"],
+    details: ["Monday – Friday: 8:00 AM – 6:00 PM IST", "Saturday – Sunday: Closed", "Emergency: 24/7 Hotlines Active"],
   },
 ];
 
@@ -157,7 +162,7 @@ export default function Contact() {
                 <div className="absolute top-0 left-0 h-1.5 w-full bg-gradient-to-r from-primary to-blue-500" />
                 <h3 className="text-2xl font-extrabold text-slate-900 mb-3 font-display">Distribution Coverage Map</h3>
                 <p className="text-slate-500 text-sm mb-6 leading-relaxed">
-                  Our main logistics warehouse coordinates shipments across North America, utilizing air freight lanes for global clinical partners.
+                  Our main logistics warehouse coordinates shipments across India, utilizing express logistics networks and climate-controlled transport lanes.
                 </p>
 
                 {/* Styled Map Graphic Placeholders */}
@@ -176,19 +181,19 @@ export default function Contact() {
                   <div className="absolute top-[40%] left-[30%] text-center">
                     <span className="absolute inline-flex h-4 w-4 rounded-full bg-primary animate-ping opacity-75" />
                     <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-primary border-2 border-white" />
-                    <span className="block text-[9px] font-bold text-white mt-1 uppercase tracking-wider bg-slate-900/95 px-2 py-0.5 rounded shadow-sm">HQ Depot (IL)</span>
+                    <span className="block text-[9px] font-bold text-white mt-1 uppercase tracking-wider bg-slate-900/95 px-2 py-0.5 rounded shadow-sm">HQ Depot (GW)</span>
                   </div>
 
                   <div className="absolute top-[65%] left-[45%] text-center">
                     <span className="absolute inline-flex h-3 w-3 rounded-full bg-primary animate-ping opacity-75" style={{ animationDelay: "1s" }} />
                     <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary border border-white" />
-                    <span className="block text-[8px] font-bold text-slate-300 mt-0.5 uppercase tracking-wider">South Hub (TX)</span>
+                    <span className="block text-[8px] font-bold text-slate-300 mt-0.5 uppercase tracking-wider">West Hub (MH)</span>
                   </div>
 
                   <div className="absolute top-[55%] left-[75%] text-center">
                     <span className="absolute inline-flex h-3 w-3 rounded-full bg-primary animate-ping opacity-75" style={{ animationDelay: "2s" }} />
                     <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary border border-white" />
-                    <span className="block text-[8px] font-bold text-slate-300 mt-0.5 uppercase tracking-wider">East Hub (GA)</span>
+                    <span className="block text-[8px] font-bold text-slate-300 mt-0.5 uppercase tracking-wider">South Hub (KA)</span>
                   </div>
 
                   {/* Flight/Shipment routes paths drawing */}
@@ -209,14 +214,14 @@ export default function Contact() {
 
                   <div className="relative z-10 bg-slate-900/90 border border-slate-800 p-4 rounded-xl backdrop-blur-xs text-xs text-slate-400 space-y-1.5">
                     <p className="font-bold text-white text-xs font-display">Logistics Information</p>
-                    <p className="text-[11px]">Primary Dispatch: Chicago O&apos;Hare Int&apos;l Cargo Terminal</p>
-                    <p className="text-[11px] text-primary font-semibold">GPS Monitored Vans: Active Cold-Chain Tracking</p>
+                    <p className="text-[11px]">Primary Dispatch: Central Gwalior Depot Hub</p>
+                    <p className="text-[11px] text-primary font-semibold">GPS Monitored Fleet: Active Temperature Tracking</p>
                   </div>
                 </div>
 
                 <div className="mt-6 flex items-center gap-3 text-xs text-slate-600 bg-slate-50 p-4 rounded-2xl border border-slate-200/50">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span className="font-normal">Licensed to dispatch to clinics across all 50 states.</span>
+                  <span className="font-normal">Licensed to dispatch to healthcare facilities across all Indian states and UTs.</span>
                 </div>
               </div>
             </div>

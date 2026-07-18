@@ -18,7 +18,7 @@ const faqs: FAQItem[] = [
   },
   {
     question: "How can I request a quotation?",
-    answer: "You can request a custom wholesale quotation directly through our contact portal, or by emailing our procurement officers at support@rspharma.com. Our typical pricing response time is under 12 hours."
+    answer: "You can request a custom wholesale quotation directly through our contact portal, or by emailing our procurement officers at sales@rspharmaindia.com. Our typical pricing response time is under 12 hours."
   },
   {
     question: "Do you participate in government tenders?",
@@ -26,7 +26,7 @@ const faqs: FAQItem[] = [
   },
   {
     question: "How can I contact your sales team?",
-    answer: "You can reach our sales team by calling our main office line at +1 (555) 019-2834, emailing sales@rspharma.com, or initiating a real-time WhatsApp inquiry using our floating chat tool."
+    answer: "You can reach our sales team by calling our main office line at +91 88106 60831, emailing sales@rspharmaindia.com, or initiating a real-time WhatsApp inquiry using our floating chat tool."
   },
   {
     question: "What are your business working hours?",
