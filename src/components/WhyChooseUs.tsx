@@ -61,13 +61,8 @@ export default function WhyChooseUs() {
   };
 
   return (
-    <section id="why-choose-us-section" className="py-24 bg-gradient-to-b from-slate-50/50 via-white to-slate-50/50 relative overflow-hidden">
-      <div className="absolute top-0 left-0 w-full h-px bg-slate-200/50" />
-      
-      {/* Decorative Grid Lines in background */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section id="why-choose-us-section" className="floating-section-card p-6 sm:p-10 md:p-14 lg:p-16">
+      <div className="max-w-6xl mx-auto relative z-10">
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-20 space-y-4">

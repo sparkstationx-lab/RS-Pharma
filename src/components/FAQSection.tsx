@@ -42,11 +42,8 @@ export default function FAQSection() {
   };
 
   return (
-    <section id="faq-home-section" className="py-24 bg-white relative overflow-hidden">
-      {/* Decorative background grid pattern */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808005_1px,transparent_1px),linear-gradient(to_bottom,#80808005_1px,transparent_1px)] bg-[size:30px_30px] pointer-events-none" />
-
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section id="faq-home-section" className="floating-section-card p-6 sm:p-10 md:p-14 lg:p-16">
+      <div className="max-w-4xl mx-auto relative z-10">
         
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">

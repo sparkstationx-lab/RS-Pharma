@@ -12,7 +12,7 @@ export default function CTA() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="relative bg-gradient-to-tr from-slate-950 via-blue-950 to-indigo-950 rounded-3xl p-8 md:p-14 lg:p-20 text-white overflow-hidden shadow-2xl shadow-blue-950/20"
+          className="relative bg-gradient-to-tr from-slate-950 via-blue-950 to-indigo-950 rounded-3xl p-8 md:p-14 lg:p-20 text-white overflow-hidden shadow-2xl shadow-blue-950/30 border border-white/5 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_30px_60px_-15px_rgba(9,40,78,0.5)]"
         >
           {/* Subtle animated background circles */}
           <motion.div 
