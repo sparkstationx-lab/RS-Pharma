@@ -35,7 +35,7 @@ export default function Hero() {
       />
       
       {/* Absolute overlay for additional color cast and vignette */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#05668D]/40 via-transparent to-slate-950/60 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-b from-harmony-dark/40 via-transparent to-harmony-dark/85 pointer-events-none" />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
         <motion.div
@@ -47,7 +47,7 @@ export default function Hero() {
           {/* Tagline */}
           <motion.div
             variants={itemVariants}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-harmony-mint/10 border border-harmony-mint/20 text-harmony-turquoise rounded-full text-xs font-bold tracking-widest uppercase shadow-xs backdrop-blur-md"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-harmony-dark/60 border border-harmony-turquoise/30 text-harmony-cream rounded-full text-xs font-bold tracking-widest uppercase shadow-xs backdrop-blur-md"
           >
             <span>FDA Registered & Licensed Wholesaler</span>
           </motion.div>

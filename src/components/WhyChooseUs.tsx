@@ -66,14 +66,14 @@ export default function WhyChooseUs() {
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-20 space-y-4">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-harmony-cream/25 border border-harmony-cream/45 text-primary rounded-full text-xs font-bold tracking-wider uppercase shadow-3xs">
-            <Pill className="w-3.5 h-3.5 text-harmony-teal animate-pulse" />
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-harmony-cream border border-harmony-teal/25 text-primary rounded-full text-xs font-bold tracking-wider uppercase shadow-3xs">
+            <Pill className="w-3.5 h-3.5 text-primary animate-pulse" />
             <span>Why Partners Trust Us</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight font-display">
+          <h2 className="text-3xl sm:text-4xl font-bold text-harmony-dark tracking-tight font-display">
             The Gold Standard in Pharmaceutical Supply
           </h2>
-          <p className="text-slate-600 font-normal">
+          <p className="text-harmony-dark/80 font-normal">
             At RS Pharma, we don&apos;t just distribute medicines; we protect patient safety by managing a resilient, certified, and cost-effective medical supply chain.
           </p>
         </div>
@@ -120,7 +120,7 @@ export default function WhyChooseUs() {
                   y: -8,
                   boxShadow: "0 30px 50px -15px rgba(5, 102, 141, 0.15), 0 12px 24px -10px rgba(5, 102, 141, 0.08)",
                 }}
-                className={`${gridSpanClass} bg-white p-6 sm:p-8 md:p-10 rounded-3xl border border-slate-200/60 shadow-sm hover:border-primary/20 transition-all duration-300 relative overflow-hidden group flex flex-col`}
+                className={`${gridSpanClass} bg-harmony-card p-6 sm:p-8 md:p-10 rounded-3xl border border-harmony-teal/15 shadow-sm hover:border-primary/40 transition-all duration-300 relative overflow-hidden group flex flex-col`}
               >
                 {/* Active hover top bar gradient accent */}
                 <div className={`absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r ${reason.color} transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left`} />
@@ -128,23 +128,23 @@ export default function WhyChooseUs() {
                 <div className={`${innerLayoutClass} w-full`}>
                   {/* Icon Block */}
                   <div className="shrink-0">
-                    <div className="w-14 h-14 rounded-2xl bg-slate-50 flex items-center justify-center border border-slate-100 group-hover:bg-primary group-hover:border-primary group-hover:text-white transition-all duration-300 group-hover:shadow-lg group-hover:shadow-primary/25">
-                      <Icon className="w-6 h-6 text-slate-700 group-hover:text-white transition-colors duration-300" />
+                    <div className="w-14 h-14 rounded-2xl bg-harmony-bg flex items-center justify-center border border-harmony-teal/10 group-hover:bg-primary group-hover:border-primary group-hover:text-white transition-all duration-300 group-hover:shadow-lg group-hover:shadow-primary/25">
+                      <Icon className="w-6 h-6 text-harmony-dark/80 group-hover:text-white transition-colors duration-300" />
                     </div>
                   </div>
 
                   {/* Content block */}
                   <div className="flex-1 space-y-3 mt-4 sm:mt-0">
-                    <h3 className="text-xl font-bold text-slate-900 font-display group-hover:text-primary transition-colors duration-300 flex items-center gap-2">
+                    <h3 className="text-xl font-bold text-harmony-dark font-display group-hover:text-primary transition-colors duration-300 flex items-center gap-2">
                       {reason.title}
                       {(index === 0 || index === 1) && (
-                        <span className="inline-block text-[10px] bg-harmony-cream/40 text-primary px-2.5 py-0.5 rounded-full font-sans font-bold uppercase tracking-wider">
+                        <span className="inline-block text-[10px] bg-harmony-cream text-primary px-2.5 py-0.5 rounded-full font-sans font-bold uppercase tracking-wider border border-harmony-teal/10">
                           Featured
                         </span>
                       )}
                     </h3>
                     
-                    <p className="text-slate-600 text-sm leading-relaxed font-normal">
+                    <p className="text-harmony-dark/80 text-sm leading-relaxed font-normal">
                       {reason.description}
                     </p>
                   </div>
@@ -152,7 +152,7 @@ export default function WhyChooseUs() {
 
                 {/* Subtle decorative background blob for featured cards */}
                 {(index === 0 || index === 1 || index === 5) && (
-                  <div className="absolute -bottom-8 -right-8 w-24 h-24 bg-harmony-mint/5 rounded-full blur-xl group-hover:bg-primary/10 transition-colors duration-300 pointer-events-none" />
+                  <div className="absolute -bottom-8 -right-8 w-24 h-24 bg-primary/5 rounded-full blur-xl group-hover:bg-primary/10 transition-colors duration-300 pointer-events-none" />
                 )}
               </motion.div>
             );

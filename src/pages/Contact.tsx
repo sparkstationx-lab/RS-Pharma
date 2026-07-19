@@ -101,7 +101,7 @@ export default function Contact() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 bg-white/10 backdrop-blur-xs text-harmony-cream rounded-full text-xs font-bold uppercase tracking-wider mb-6 border border-white/5"
+            className="inline-flex items-center gap-2 px-4 py-1.5 bg-harmony-cream/15 backdrop-blur-xs text-harmony-cream rounded-full text-xs font-bold uppercase tracking-wider mb-6 border border-harmony-cream/10"
           >
             <Globe className="w-3.5 h-3.5 text-harmony-turquoise" />
             <span>Connect Worldwide</span>
@@ -161,10 +161,10 @@ export default function Contact() {
 
               {/* Right Side: Google Maps Placeholder / Custom Map Graphic */}
               <div className="lg:col-span-5 space-y-6 text-left" id="distribution-map">
-                <div className="bg-slate-50 p-8 rounded-3xl border border-slate-200/55 relative overflow-hidden group shadow-xs">
-                  <div className="absolute top-0 left-0 h-1.5 w-full bg-gradient-to-r from-primary to-harmony-mint" />
-                  <h3 className="text-2xl font-extrabold text-slate-900 mb-3 font-display">Distribution Coverage Map</h3>
-                  <p className="text-slate-500 text-sm mb-6 leading-relaxed font-normal">
+                <div className="bg-harmony-card p-8 rounded-3xl border border-harmony-teal/15 relative overflow-hidden group shadow-xs">
+                  <div className="absolute top-0 left-0 h-1.5 w-full bg-gradient-to-r from-harmony-dark to-harmony-teal" />
+                  <h3 className="text-2xl font-extrabold text-harmony-dark mb-3 font-display">Distribution Coverage Map</h3>
+                  <p className="text-harmony-dark/80 text-sm mb-6 leading-relaxed font-normal">
                     Our main logistics warehouse coordinates shipments across India, utilizing express logistics networks and climate-controlled transport lanes.
                   </p>
 
@@ -183,34 +183,34 @@ export default function Contact() {
                     {/* Distribution Center Node Dots */}
                     <div className="absolute top-[40%] left-[30%] text-center">
                       <span className="absolute inline-flex h-4 w-4 rounded-full bg-harmony-turquoise animate-ping opacity-75" />
-                      <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-harmony-turquoise border-2 border-white" />
+                      <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-harmony-turquoise border-2 border-harmony-bg" />
                       <span className="block text-[9px] font-bold text-white mt-1 uppercase tracking-wider bg-slate-900/95 px-2 py-0.5 rounded shadow-sm">HQ Depot (GW)</span>
                     </div>
 
                     <div className="absolute top-[65%] left-[45%] text-center">
                       <span className="absolute inline-flex h-3 w-3 rounded-full bg-harmony-mint animate-ping opacity-75" style={{ animationDelay: "1s" }} />
-                      <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-harmony-mint border border-white" />
+                      <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-harmony-mint border border-harmony-bg" />
                       <span className="block text-[8px] font-bold text-slate-300 mt-0.5 uppercase tracking-wider">West Hub (MH)</span>
                     </div>
 
                     <div className="absolute top-[55%] left-[75%] text-center">
                       <span className="absolute inline-flex h-3 w-3 rounded-full bg-harmony-mint animate-ping opacity-75" style={{ animationDelay: "2s" }} />
-                      <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-harmony-mint border border-white" />
+                      <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-harmony-mint border border-harmony-bg" />
                       <span className="block text-[8px] font-bold text-slate-300 mt-0.5 uppercase tracking-wider">South Hub (KA)</span>
                     </div>
 
                     {/* Flight/Shipment routes paths drawing */}
                     <svg className="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
                       {/* Gwalior to Maharashtra path */}
-                      <path d="M 120,160 Q 150,210 180,260" stroke="#028090" strokeWidth="1.5" strokeDasharray="3 3" fill="none" strokeLinecap="round" />
+                      <path d="M 120,160 Q 150,210 180,260" stroke="#00A896" strokeWidth="1.5" strokeDasharray="3 3" fill="none" strokeLinecap="round" />
                       {/* Gwalior to Karnataka path */}
-                      <path d="M 120,160 Q 210,180 300,220" stroke="#028090" strokeWidth="1.5" strokeDasharray="3 3" fill="none" strokeLinecap="round" />
+                      <path d="M 120,160 Q 210,180 300,220" stroke="#00A896" strokeWidth="1.5" strokeDasharray="3 3" fill="none" strokeLinecap="round" />
                     </svg>
 
                     {/* Header/Footer labels in map */}
                     <div className="relative z-10 flex items-center justify-between">
-                      <span className="text-[10px] bg-harmony-mint/20 text-harmony-turquoise px-3 py-1 rounded-full font-bold uppercase tracking-wider flex items-center gap-1.5 border border-harmony-mint/30 backdrop-blur-xs">
-                        <span className="w-1.5 h-1.5 bg-harmony-mint rounded-full animate-pulse" />
+                      <span className="text-[10px] bg-emerald-500/10 text-emerald-400 px-3 py-1 rounded-full font-bold uppercase tracking-wider flex items-center gap-1.5 border border-emerald-500/20 backdrop-blur-xs">
+                        <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse" />
                         All Hubs Operational
                       </span>
                     </div>
@@ -218,11 +218,11 @@ export default function Contact() {
                     <div className="relative z-10 bg-slate-900/90 border border-slate-800 p-4 rounded-xl backdrop-blur-xs text-xs text-slate-400 space-y-1.5">
                       <p className="font-bold text-white text-xs font-display">Logistics Information</p>
                       <p className="text-[11px]">Primary Dispatch: Central Gwalior Depot Hub</p>
-                      <p className="text-[11px] text-primary font-semibold">GPS Monitored Fleet: Active Temperature Tracking</p>
+                      <p className="text-[11px] text-harmony-turquoise font-semibold">GPS Monitored Fleet: Active Temperature Tracking</p>
                     </div>
                   </div>
 
-                  <div className="mt-6 flex items-center gap-3 text-xs text-slate-600 bg-white p-4 rounded-2xl border border-slate-200/50 shadow-3xs">
+                  <div className="mt-6 flex items-center gap-3 text-xs text-harmony-dark/85 bg-harmony-bg p-4 rounded-2xl border border-harmony-teal/15 shadow-3xs">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                     <span className="font-normal">Licensed to dispatch to healthcare facilities across all Indian states and UTs.</span>
                   </div>
@@ -238,14 +238,14 @@ export default function Contact() {
           <div className="max-w-4xl mx-auto text-left relative z-10">
             
             <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
-              <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-harmony-cream/35 text-primary rounded-full text-xs font-bold uppercase tracking-wider shadow-3xs">
-                <HelpCircle className="w-3.5 h-3.5 text-harmony-teal animate-pulse" />
+              <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-harmony-cream border border-harmony-teal/20 text-primary rounded-full text-xs font-bold uppercase tracking-wider shadow-3xs">
+                <HelpCircle className="w-3.5 h-3.5 text-primary animate-pulse" />
                 <span>Sourcing & Ordering FAQs</span>
               </div>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-display">
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-harmony-dark tracking-tight font-display">
                 Frequently Asked Inquiries
               </h2>
-              <p className="text-slate-500 font-normal">
+              <p className="text-harmony-dark/80 font-normal">
                 Review answers to our most common questions regarding cold-chain operations, licensing validation, and shipping standards.
               </p>
             </div>
@@ -258,11 +258,11 @@ export default function Contact() {
                   <div
                     key={faq.id}
                     id={`faq-item-${faq.id}`}
-                    className="bg-slate-50 rounded-3xl border border-slate-200/60 overflow-hidden shadow-xs hover:shadow-sm transition-all duration-300"
+                    className="bg-harmony-card rounded-3xl border border-harmony-teal/15 overflow-hidden shadow-xs hover:shadow-sm transition-all duration-300"
                   >
                     <button
                       onClick={() => toggleFaq(faq.id)}
-                      className="w-full px-7 py-5.5 text-left flex items-center justify-between gap-4 font-bold text-slate-800 hover:text-primary transition-colors focus:outline-none"
+                      className="w-full px-7 py-5.5 text-left flex items-center justify-between gap-4 font-bold text-harmony-dark hover:text-primary transition-colors focus:outline-none"
                     >
                       <span className="font-display text-sm md:text-base leading-snug">{faq.question}</span>
                       <ChevronDown
@@ -280,7 +280,7 @@ export default function Contact() {
                           exit={{ height: 0, opacity: 0 }}
                           transition={{ duration: 0.3, ease: "easeInOut" }}
                         >
-                          <div className="px-7 pb-6 pt-1 text-slate-600 text-sm leading-relaxed border-t border-slate-200/30 font-normal">
+                          <div className="px-7 pb-6 pt-1 text-harmony-dark/85 text-sm leading-relaxed border-t border-harmony-teal/15 font-normal">
                             {faq.answer}
                           </div>
                         </motion.div>

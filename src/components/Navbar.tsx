@@ -51,8 +51,8 @@ export default function Navbar() {
         id="main-navbar"
         className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
           scrolled
-            ? "bg-[#09284e] shadow-lg border-b border-white/10 py-3"
-            : "bg-[#09284e] border-b border-white/5 py-4"
+            ? "bg-harmony-dark shadow-lg border-b border-harmony-teal/20 py-3"
+            : "bg-harmony-dark border-b border-harmony-teal/10 py-4"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -66,7 +66,7 @@ export default function Navbar() {
               <motion.div 
                 whileHover={{ scale: 1.05, rotate: 5 }}
                 transition={{ type: "spring", stiffness: 300, damping: 10 }}
-                className="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-primary shadow-md overflow-hidden border border-white/10"
+                className="w-10 h-10 rounded-xl bg-harmony-cream flex items-center justify-center text-primary shadow-md overflow-hidden border border-harmony-teal/20"
               >
                 <img
                   src={logoImg}
@@ -76,10 +76,10 @@ export default function Navbar() {
                 />
               </motion.div>
               <div className="flex flex-col">
-                <span className="font-display font-bold text-xl tracking-tight text-white group-hover:text-blue-300 transition-colors duration-300">
+                <span className="font-display font-bold text-xl tracking-tight text-white group-hover:text-harmony-cream transition-colors duration-300">
                   RS Pharma
                 </span>
-                <span className="text-[10px] text-slate-300 font-bold tracking-wider uppercase -mt-0.5">
+                <span className="text-[10px] text-harmony-cream/90 font-bold tracking-wider uppercase -mt-0.5">
                   Healthcare Distribution
                 </span>
               </div>
@@ -102,7 +102,7 @@ export default function Navbar() {
                   {isActive(item.path) && (
                     <motion.div
                       layoutId="activeNavIndicator"
-                      className="absolute inset-0 bg-blue-600/30 rounded-full border border-blue-500/30 shadow-inner"
+                      className="absolute inset-0 bg-harmony-turquoise/20 rounded-full border border-harmony-turquoise/30 shadow-inner"
                       transition={{ type: "spring", stiffness: 350, damping: 25 }}
                     />
                   )}
@@ -117,7 +117,7 @@ export default function Navbar() {
                 href="tel:+918810660831"
                 whileHover={{ scale: 1.03, y: -2 }}
                 whileTap={{ scale: 0.97 }}
-                className="px-5 py-2.5 bg-gradient-to-r from-primary to-blue-600 hover:from-primary-hover hover:to-blue-700 text-white rounded-full text-xs font-bold shadow-md hover:shadow-lg hover:shadow-primary/20 transition-all duration-300 flex items-center gap-2 cursor-pointer"
+                className="px-5 py-2.5 bg-gradient-to-r from-harmony-teal to-harmony-turquoise hover:from-harmony-mint hover:to-harmony-turquoise text-harmony-dark rounded-full text-xs font-bold shadow-md transition-all duration-300 flex items-center gap-2 cursor-pointer"
               >
                 <Phone className="w-3.5 h-3.5" />
                 <span>Call Now</span>
@@ -147,7 +147,7 @@ export default function Navbar() {
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.3, ease: "easeInOut" }}
-              className="md:hidden bg-[#09284e] border-t border-white/10 overflow-hidden shadow-xl"
+              className="md:hidden bg-harmony-dark border-t border-harmony-teal/25 overflow-hidden shadow-xl"
             >
               <div className="px-4 pt-2 pb-6 space-y-2">
                 {navItems.map((item) => (
@@ -156,7 +156,7 @@ export default function Navbar() {
                     to={item.path}
                     className={`flex items-center justify-between px-5 py-3.5 rounded-2xl text-base font-bold transition-all duration-300 ${
                       isActive(item.path)
-                        ? "bg-blue-600/30 text-white border border-blue-500/20 shadow-xs"
+                        ? "bg-harmony-turquoise/20 text-white border border-harmony-turquoise/30 shadow-xs"
                         : "text-slate-200 hover:bg-white/5 hover:text-white"
                     }`}
                   >
@@ -164,10 +164,10 @@ export default function Navbar() {
                     <ChevronRight className={`w-4 h-4 transition-transform duration-300 ${isActive(item.path) ? "translate-x-1" : "opacity-0"}`} />
                   </Link>
                 ))}
-                <div className="pt-4 px-4 border-t border-white/10">
+                <div className="pt-4 px-4 border-t border-harmony-teal/20">
                   <a
                     href="tel:+918810660831"
-                    className="w-full py-4 bg-gradient-to-r from-primary to-blue-600 hover:from-primary-hover hover:to-blue-700 text-white rounded-2xl text-sm font-bold flex items-center justify-center gap-2 shadow-md transition-all duration-300"
+                    className="w-full py-4 bg-gradient-to-r from-harmony-teal to-harmony-turquoise text-harmony-dark rounded-2xl text-sm font-bold flex items-center justify-center gap-2 shadow-md transition-all duration-300"
                   >
                     <Phone className="w-4 h-4" />
                     <span>Call Now: +91 88106 60831</span>
@@ -179,7 +179,7 @@ export default function Navbar() {
         </AnimatePresence>
 
         {/* Active Scroll Progress Bar */}
-        <div className="absolute bottom-0 left-0 w-full h-0.5 bg-slate-100 pointer-events-none">
+        <div className="absolute bottom-0 left-0 w-full h-0.5 bg-white/15 pointer-events-none">
           <div
             className="h-full bg-primary transition-all duration-100 ease-out"
             style={{ width: `${scrollProgress}%` }}
