@@ -63,7 +63,7 @@ export default function Products() {
   }, [searchQuery, selectedCategory, selectedForm, sortBy]);
 
   // Form options
-  const formOptions = ["All Forms", "Injection", "Bottle", "Tablet", "Infusion Pen"];
+  const formOptions = ["All Forms", "Injection", "Bottle", "Tablet", "Capsule", "Cream", "Infusion Pen"];
 
   const handleWhatsAppOrder = (product: Product, quantity: number) => {
     const text = `Hello RS Pharma, I would like to place an order inquiry for:\n\n*Product:* ${product.brandName}\n*Formulation:* ${product.description}\n*Packaging:* ${product.packaging}\n*Quantity:* ${quantity} units\n*Wholesale Price:* ₹${product.wholesalePrice} / unit (+${product.gstPct}% GST)\n\nPlease confirm availability and dispatch timeline.`;
@@ -94,7 +94,7 @@ export default function Products() {
           </h1>
 
           <p className="text-harmony-dark/85 text-sm sm:text-base leading-relaxed font-normal">
-            Explore our complete portfolio of authentic, temperature-monitored pharmaceutical formulations manufactured by Senores Pharmaceuticals Limited. Designed for hospitals, clinics, and accredited healthcare distributors.
+            Explore our complete portfolio of authentic, temperature-monitored pharmaceutical formulations manufactured by R S Pharma and Senores Pharmaceuticals Limited. Designed for hospitals, clinics, and accredited healthcare distributors.
           </p>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-2">
@@ -117,7 +117,7 @@ export default function Products() {
             <div className="bg-harmony-bg/80 p-3.5 rounded-2xl border border-harmony-teal/15 flex items-center gap-3 col-span-2 sm:col-span-1">
               <PackageCheck className="w-5 h-5 text-primary shrink-0" />
               <div>
-                <p className="text-xs font-bold text-harmony-dark font-display">54+ Products</p>
+                <p className="text-xs font-bold text-harmony-dark font-display">{PRODUCTS.length}+ Products</p>
                 <p className="text-[10px] text-harmony-dark/70">Ready Stock Depot</p>
               </div>
             </div>

@@ -23,7 +23,7 @@ import {
 import Hero from "../components/Hero";
 import FAQSection from "../components/FAQSection";
 import CTA from "../components/CTA";
-import { FEATURED_PRODUCTS } from "../data/products";
+import { FEATURED_PRODUCTS, PRODUCTS } from "../data/products";
 
 export default function Home() {
   // Container variants for stagger animation
@@ -484,7 +484,7 @@ export default function Home() {
                 Featured Critical Care Therapeutics
               </h2>
               <p className="text-harmony-dark/80 text-sm sm:text-base font-normal">
-                Direct wholesale pricing on high-volume ICU, plasma, and specialty formulations supplied by Senores Pharmaceuticals Limited.
+                Direct wholesale pricing on high-volume ICU, plasma, and specialty formulations supplied by R S Pharma and Senores Pharmaceuticals Limited.
               </p>
             </div>
 
@@ -493,7 +493,7 @@ export default function Home() {
               to="/products"
               className="inline-flex items-center gap-2 px-6 py-3 bg-primary hover:bg-primary-hover text-white rounded-xl text-xs sm:text-sm font-bold shadow-xs hover:shadow-md transition-all group shrink-0"
             >
-              <span>View All 54+ Products</span>
+              <span>View All {PRODUCTS.length}+ Products</span>
               <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
@@ -598,7 +598,7 @@ export default function Home() {
                   Looking for additional formulations?
                 </h4>
                 <p className="text-xs text-harmony-dark/75">
-                  Browse our full list of 54+ WHO-GMP certified antibiotics, antivirals, and ICU infusions with instant search & filter controls.
+                  Browse our full list of {PRODUCTS.length}+ WHO-GMP certified antibiotics, antivirals, gastroenterology, and ICU infusions with instant search & filter controls.
                 </p>
               </div>
             </div>
