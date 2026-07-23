@@ -16,11 +16,14 @@ import {
   Pill,
   Activity,
   Globe,
-  CheckCircle2
+  CheckCircle2,
+  MessageSquare,
+  Package
 } from "lucide-react";
 import Hero from "../components/Hero";
 import FAQSection from "../components/FAQSection";
 import CTA from "../components/CTA";
+import { FEATURED_PRODUCTS } from "../data/products";
 
 export default function Home() {
   // Container variants for stagger animation
@@ -469,7 +472,149 @@ export default function Home() {
           </motion.div>
         </section>
 
-        {/* 3. FAQ SECTION */}
+        {/* 3. FEATURED PRODUCTS HIGHLIGHT SECTION */}
+        <section id="featured-products-section" className="space-y-10">
+          <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-6 border-b border-harmony-teal/15 pb-6">
+            <div className="space-y-3 max-w-2xl text-left">
+              <div className="inline-flex items-center gap-1.5 px-3.5 py-1 bg-harmony-cream border border-harmony-teal/20 text-primary rounded-full text-xs font-bold uppercase tracking-wider">
+                <Package className="w-3.5 h-3.5" />
+                <span>Essential Formulary Highlights</span>
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-harmony-dark tracking-tight font-display leading-tight">
+                Featured Critical Care Therapeutics
+              </h2>
+              <p className="text-harmony-dark/80 text-sm sm:text-base font-normal">
+                Direct wholesale pricing on high-volume ICU, plasma, and specialty formulations supplied by Senores Pharmaceuticals Limited.
+              </p>
+            </div>
+
+            <Link
+              id="view-all-products-top-btn"
+              to="/products"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-primary hover:bg-primary-hover text-white rounded-xl text-xs sm:text-sm font-bold shadow-xs hover:shadow-md transition-all group shrink-0"
+            >
+              <span>View All 54+ Products</span>
+              <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </div>
+
+          {/* 3 Featured Product Cards Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+            {FEATURED_PRODUCTS.slice(0, 3).map((product) => {
+              const savingsPct = Math.round(((product.mrp - product.wholesalePrice) / product.mrp) * 100);
+
+              return (
+                <motion.div
+                  key={product.id}
+                  whileHover={{ y: -6, boxShadow: "0 20px 35px -10px rgba(2, 195, 154, 0.15)" }}
+                  className="bg-harmony-card border border-harmony-teal/20 rounded-3xl p-6 shadow-xs hover:border-harmony-teal/40 transition-all duration-300 flex flex-col justify-between group relative overflow-hidden text-left"
+                >
+                  <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-harmony-dark via-primary to-harmony-turquoise" />
+
+                  <div className="space-y-4">
+                    {/* Badge & Category */}
+                    <div className="flex items-center justify-between">
+                      <span className="px-3 py-1 bg-harmony-cream text-primary border border-harmony-teal/20 rounded-full text-[11px] font-bold uppercase tracking-wider">
+                        {product.category}
+                      </span>
+                      {product.badge && (
+                        <span className="px-2.5 py-0.5 bg-amber-100 text-amber-800 rounded-md text-[10px] font-bold uppercase tracking-wider">
+                          {product.badge}
+                        </span>
+                      )}
+                    </div>
+
+                    {/* Title */}
+                    <div>
+                      <h3 className="text-lg font-extrabold text-harmony-dark font-display group-hover:text-primary transition-colors leading-tight">
+                        {product.brandName}
+                      </h3>
+                      <p className="text-xs text-harmony-dark/80 mt-1 line-clamp-2">
+                        {product.description}
+                      </p>
+                    </div>
+
+                    {/* Specs Grid */}
+                    <div className="grid grid-cols-2 gap-2 text-xs pt-1">
+                      <div className="bg-harmony-bg/80 p-2.5 rounded-xl border border-harmony-teal/10">
+                        <span className="text-[10px] text-harmony-dark/60 block font-semibold uppercase">Strength</span>
+                        <span className="font-bold text-harmony-dark">{product.strength}</span>
+                      </div>
+                      <div className="bg-harmony-bg/80 p-2.5 rounded-xl border border-harmony-teal/10">
+                        <span className="text-[10px] text-harmony-dark/60 block font-semibold uppercase">Packaging</span>
+                        <span className="font-bold text-harmony-dark truncate block">{product.packaging}</span>
+                      </div>
+                    </div>
+
+                    {/* Pricing Box */}
+                    <div className="bg-harmony-cream/70 border border-harmony-teal/20 rounded-2xl p-3.5 flex items-center justify-between">
+                      <div>
+                        <span className="text-[10px] text-harmony-dark/60 block font-bold uppercase">Wholesale Price</span>
+                        <div className="flex items-baseline gap-1">
+                          <span className="text-xl font-black text-primary">₹{product.wholesalePrice}</span>
+                          <span className="text-[10px] text-harmony-dark/60">+{product.gstPct}% GST</span>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <span className="text-[11px] text-harmony-dark/50 block line-through">MRP: ₹{product.mrp}</span>
+                        <span className="text-[10px] font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded">
+                          Save {savingsPct}%
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Actions */}
+                  <div className="pt-5 mt-4 border-t border-harmony-teal/10 flex items-center gap-2">
+                    <Link
+                      to="/products"
+                      className="flex-1 py-2.5 px-3 bg-harmony-bg hover:bg-harmony-teal/15 text-harmony-dark border border-harmony-teal/20 rounded-xl text-xs font-bold transition-all text-center"
+                    >
+                      View Details
+                    </Link>
+                    <a
+                      href={`https://wa.me/918810660831?text=${encodeURIComponent(`Hello RS Pharma, I would like to inquire about wholesale order for ${product.brandName} (${product.description}).`)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 py-2.5 px-3 bg-primary hover:bg-primary-hover text-white rounded-xl text-xs font-bold transition-all text-center flex items-center justify-center gap-1.5 shadow-2xs"
+                    >
+                      <MessageSquare className="w-3.5 h-3.5" />
+                      <span>Inquire</span>
+                    </a>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+
+          {/* Bottom Callout Banner for Full Catalog */}
+          <div className="bg-harmony-card border border-harmony-teal/20 rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-2xs">
+            <div className="flex items-center gap-3 text-left">
+              <div className="p-3 bg-harmony-cream text-primary rounded-2xl border border-harmony-teal/20 shrink-0">
+                <Pill className="w-6 h-6 text-primary" />
+              </div>
+              <div>
+                <h4 className="text-sm font-bold text-harmony-dark font-display">
+                  Looking for additional formulations?
+                </h4>
+                <p className="text-xs text-harmony-dark/75">
+                  Browse our full list of 54+ WHO-GMP certified antibiotics, antivirals, and ICU infusions with instant search & filter controls.
+                </p>
+              </div>
+            </div>
+
+            <Link
+              id="view-all-products-bottom-btn"
+              to="/products"
+              className="px-5 py-2.5 bg-harmony-dark hover:bg-slate-900 text-white rounded-xl text-xs font-bold shrink-0 transition-all flex items-center gap-2"
+            >
+              <span>Explore Complete Catalog</span>
+              <ArrowRight className="w-3.5 h-3.5 text-harmony-turquoise" />
+            </Link>
+          </div>
+        </section>
+
+        {/* 4. FAQ SECTION */}
         <FAQSection />
 
         {/* 4. CTA SECTION */}

@@ -70,6 +70,12 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/products" className="text-harmony-cream/75 hover:text-harmony-turquoise transition-colors duration-200 flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-harmony-turquoise/40" />
+                  <span>Product Catalog</span>
+                </Link>
+              </li>
+              <li>
                 <Link to="/about" className="text-harmony-cream/75 hover:text-harmony-turquoise transition-colors duration-200 flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-harmony-turquoise/40" />
                   <span>About RS Pharma</span>
