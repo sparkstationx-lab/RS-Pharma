@@ -21,6 +21,8 @@ import {
   Package
 } from "lucide-react";
 import Hero from "../components/Hero";
+import TrustBar from "../components/TrustBar";
+import KeyBenefits from "../components/KeyBenefits";
 import FAQSection from "../components/FAQSection";
 import CTA from "../components/CTA";
 import { FEATURED_PRODUCTS, PRODUCTS } from "../data/products";
@@ -58,10 +60,16 @@ export default function Home() {
       {/* 1. HERO SECTION */}
       <Hero />
 
+      {/* 1B. PROMINENT TRUST INDICATORS & PARTNERSHIP BAR */}
+      <TrustBar />
+
       {/* PAGE WRAPPER WITH GRID PATTERN */}
       <div className="bg-grid-pattern py-16 md:py-24 space-y-16 md:space-y-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         
-        {/* 2. MASTER COHESIVE BENTO GRID SECTION */}
+        {/* 2. KEY SERVICE BENEFITS WITH STRUCTURED BULLETED LISTS */}
+        <KeyBenefits />
+
+        {/* 3. MASTER COHESIVE BENTO GRID SECTION */}
         <section id="master-bento-section" className="space-y-12">
           {/* Header */}
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
@@ -526,9 +534,12 @@ export default function Home() {
 
                     {/* Title */}
                     <div>
-                      <h3 className="text-lg font-extrabold text-harmony-dark font-display group-hover:text-primary transition-colors leading-tight">
+                      <Link
+                        to={`/product/${product.id}`}
+                        className="text-lg font-extrabold text-harmony-dark font-display group-hover:text-primary transition-colors leading-tight block"
+                      >
                         {product.brandName}
-                      </h3>
+                      </Link>
                       <p className="text-xs text-harmony-dark/80 mt-1 line-clamp-2">
                         {product.description}
                       </p>
@@ -567,7 +578,7 @@ export default function Home() {
                   {/* Actions */}
                   <div className="pt-5 mt-4 border-t border-harmony-teal/10 flex items-center gap-2">
                     <Link
-                      to="/products"
+                      to={`/product/${product.id}`}
                       className="flex-1 py-2.5 px-3 bg-harmony-bg hover:bg-harmony-teal/15 text-harmony-dark border border-harmony-teal/20 rounded-xl text-xs font-bold transition-all text-center"
                     >
                       View Details

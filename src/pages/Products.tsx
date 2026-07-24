@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from "react";
+import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
 import {
   Search,
@@ -298,9 +299,12 @@ export default function Products() {
 
                   {/* Product Title */}
                   <div>
-                    <h3 className="text-base font-extrabold text-harmony-dark font-display group-hover:text-primary transition-colors leading-snug">
+                    <Link
+                      to={`/product/${product.id}`}
+                      className="text-base font-extrabold text-harmony-dark font-display group-hover:text-primary transition-colors leading-snug block"
+                    >
                       {product.brandName}
-                    </h3>
+                    </Link>
                     <p className="text-xs text-harmony-dark/80 font-normal line-clamp-2 mt-1">
                       {product.description}
                     </p>
@@ -340,12 +344,12 @@ export default function Products() {
 
                 {/* Card Actions */}
                 <div className="pt-4 mt-3 border-t border-harmony-teal/10 flex items-center gap-2">
-                  <button
-                    onClick={() => setSelectedProduct(product)}
+                  <Link
+                    to={`/product/${product.id}`}
                     className="flex-1 py-2 px-3 bg-harmony-bg hover:bg-harmony-teal/15 text-harmony-dark border border-harmony-teal/20 rounded-xl text-xs font-bold transition-all text-center cursor-pointer"
                   >
-                    View Specs
-                  </button>
+                    View Details
+                  </Link>
                   <button
                     onClick={() => handleWhatsAppOrder(product, 10)}
                     className="flex-1 py-2 px-3 bg-primary hover:bg-primary-hover text-white rounded-xl text-xs font-bold transition-all text-center flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
@@ -379,7 +383,9 @@ export default function Products() {
                 {filteredProducts.map((product) => (
                   <tr key={product.id} className="hover:bg-harmony-bg/60 transition-colors">
                     <td className="p-4 font-bold text-harmony-dark font-display">
-                      {product.brandName}
+                      <Link to={`/product/${product.id}`} className="hover:text-primary transition-colors">
+                        {product.brandName}
+                      </Link>
                       {product.badge && (
                         <span className="ml-2 px-1.5 py-0.2 bg-amber-100 text-amber-800 rounded text-[9px] font-sans">
                           {product.badge}
@@ -393,13 +399,21 @@ export default function Products() {
                     <td className="p-4 text-right font-black text-primary text-sm">₹{product.wholesalePrice}</td>
                     <td className="p-4 text-center font-medium text-harmony-dark">{product.gstPct}%</td>
                     <td className="p-4 text-center">
-                      <button
-                        onClick={() => handleWhatsAppOrder(product, 10)}
-                        className="px-3 py-1.5 bg-primary hover:bg-primary-hover text-white rounded-lg font-bold text-[11px] inline-flex items-center gap-1 cursor-pointer"
-                      >
-                        <MessageSquare className="w-3 h-3" />
-                        <span>Order</span>
-                      </button>
+                      <div className="flex items-center justify-center gap-1.5">
+                        <Link
+                          to={`/product/${product.id}`}
+                          className="px-2.5 py-1 bg-harmony-bg hover:bg-harmony-teal/20 text-harmony-dark border border-harmony-teal/20 rounded-lg font-bold text-[11px]"
+                        >
+                          View
+                        </Link>
+                        <button
+                          onClick={() => handleWhatsAppOrder(product, 10)}
+                          className="px-3 py-1.5 bg-primary hover:bg-primary-hover text-white rounded-lg font-bold text-[11px] inline-flex items-center gap-1 cursor-pointer shadow-2xs"
+                        >
+                          <MessageSquare className="w-3 h-3" />
+                          <span>Order</span>
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}
