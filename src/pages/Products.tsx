@@ -39,7 +39,9 @@ export default function Products() {
       const matchesSearch =
         product.brandName.toLowerCase().includes(searchQuery.toLowerCase()) ||
         product.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        product.strength.toLowerCase().includes(searchQuery.toLowerCase());
+        product.strength.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        (product.mfg && product.mfg.toLowerCase().includes(searchQuery.toLowerCase())) ||
+        (product.division && product.division.toLowerCase().includes(searchQuery.toLowerCase()));
 
       // Category filter
       const matchesCategory =
