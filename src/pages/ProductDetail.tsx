@@ -20,9 +20,13 @@ import {
   Globe,
   Share2,
   Check,
-  AlertCircle
+  AlertCircle,
+  HeartPulse,
+  Stethoscope
 } from "lucide-react";
 import { PRODUCTS, Product } from "../data/products";
+import { TreatmentInfoCard } from "../components/TreatmentInfoCard";
+import { getTreatmentInfo } from "../utils/treatmentInfo";
 
 export default function ProductDetail() {
   const { id } = useParams<{ id: string }>();
@@ -108,6 +112,7 @@ export default function ProductDetail() {
   const subtotal = product.wholesalePrice * quantity;
   const gstAmount = subtotal * (product.gstPct / 100);
   const totalEstimatedCost = Math.round(subtotal + gstAmount);
+  const treatment = getTreatmentInfo(product);
 
   return (
     <motion.div
@@ -275,13 +280,26 @@ export default function ProductDetail() {
               </div>
 
               {/* Title & Description */}
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 <h1 className="text-2xl sm:text-3xl font-extrabold text-harmony-dark font-display leading-snug">
                   {product.brandName}
                 </h1>
                 <p className="text-sm text-harmony-dark/85 leading-relaxed font-normal">
                   {product.description}
                 </p>
+
+                {/* Treatment Indication Quick Badge */}
+                <div className="p-3 bg-emerald-50/90 border border-emerald-200/80 rounded-xl flex items-start gap-2 text-xs">
+                  <HeartPulse className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
+                  <div>
+                    <span className="text-[10px] uppercase tracking-wider font-extrabold text-emerald-800 block">
+                      Primary Medical Indication / Treatment:
+                    </span>
+                    <span className="font-bold text-emerald-950 block mt-0.5">
+                      {treatment.primaryCondition}
+                    </span>
+                  </div>
+                </div>
               </div>
 
               {/* Specifications Grid */}
@@ -420,7 +438,10 @@ export default function ProductDetail() {
         </div>
       </section>
 
-      {/* 3. FULL SPECIFICATIONS TABLE */}
+      {/* 3. DEDICATED TREATMENT INFO CARD */}
+      <TreatmentInfoCard product={product} />
+
+      {/* 4. FULL SPECIFICATIONS TABLE */}
       <section id="product-full-specifications" className="bg-harmony-card border border-harmony-teal/15 rounded-3xl p-6 sm:p-8 shadow-xs space-y-6">
         <div className="flex items-center gap-2 border-b border-harmony-teal/15 pb-4">
           <FileText className="w-5 h-5 text-primary" />
@@ -438,6 +459,10 @@ export default function ProductDetail() {
             <div className="flex justify-between py-2 px-3 bg-harmony-bg/60 rounded-lg">
               <span className="text-harmony-dark/60 font-semibold">Active Formulation:</span>
               <span className="font-bold text-harmony-dark text-right max-w-xs">{product.description}</span>
+            </div>
+            <div className="flex justify-between py-2 px-3 bg-harmony-bg/60 rounded-lg">
+              <span className="text-harmony-dark/60 font-semibold">Target Condition:</span>
+              <span className="font-bold text-primary text-right max-w-xs">{treatment.primaryCondition}</span>
             </div>
             <div className="flex justify-between py-2 px-3 bg-harmony-bg/60 rounded-lg">
               <span className="text-harmony-dark/60 font-semibold">Strength:</span>
