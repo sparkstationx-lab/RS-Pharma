@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { Activity, MapPin, Phone, Mail, Clock, ShieldCheck, HeartPulse } from "lucide-react";
-import logoImg from "@/assets/logoo.png";
+import logoImg from "@/assets/RSlogo.jpg";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();

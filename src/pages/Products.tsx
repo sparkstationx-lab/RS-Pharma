@@ -540,7 +540,7 @@ export default function Products() {
         <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto shrink-0">
           <a
             href="tel:+918810660831"
-            className="px-6 py-3.5 bg-gradient-to-r from-harmony-teal to-harmony-turquoise text-harmony-dark rounded-xl text-xs font-bold shadow-md hover:from-harmony-mint hover:to-harmony-turquoise text-center transition-all cursor-pointer"
+            className="px-6 py-3.5 bg-gradient-to-r from-pink-500 to-rose-500 text-white rounded-xl text-xs font-bold shadow-md hover:from-pink-600 hover:to-rose-600 text-center transition-all cursor-pointer"
           >
             Call +91 88106 60831
           </a>

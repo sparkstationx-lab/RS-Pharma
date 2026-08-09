@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
 import { Menu, X, Phone, Activity, ChevronRight } from "lucide-react";
-import logoImg from "@/assets/logoo.png";
+import logoImg from "@/assets/RSlogo.jpg";
 
 const navItems = [
   { name: "Home", path: "/" },
@@ -118,7 +118,7 @@ export default function Navbar() {
                 href="tel:+918810660831"
                 whileHover={{ scale: 1.03, y: -2 }}
                 whileTap={{ scale: 0.97 }}
-                className="px-5 py-2.5 bg-gradient-to-r from-harmony-teal to-harmony-turquoise hover:from-harmony-mint hover:to-harmony-turquoise text-harmony-dark rounded-full text-xs font-bold shadow-md transition-all duration-300 flex items-center gap-2 cursor-pointer"
+                className="px-5 py-2.5 bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white rounded-full text-xs font-bold shadow-md transition-all duration-300 flex items-center gap-2 cursor-pointer"
               >
                 <Phone className="w-3.5 h-3.5" />
                 <span>Call Now</span>
@@ -168,7 +168,7 @@ export default function Navbar() {
                 <div className="pt-4 px-4 border-t border-harmony-teal/20">
                   <a
                     href="tel:+918810660831"
-                    className="w-full py-4 bg-gradient-to-r from-harmony-teal to-harmony-turquoise text-harmony-dark rounded-2xl text-sm font-bold flex items-center justify-center gap-2 shadow-md transition-all duration-300"
+                    className="w-full py-4 bg-gradient-to-r from-pink-500 to-rose-500 text-white rounded-2xl text-sm font-bold flex items-center justify-center gap-2 shadow-md transition-all duration-300 hover:from-pink-600 hover:to-rose-600"
                   >
                     <Phone className="w-4 h-4" />
                     <span>Call Now: +91 88106 60831</span>
