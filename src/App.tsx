@@ -13,6 +13,7 @@ import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Products from "./pages/Products";
 import ProductDetail from "./pages/ProductDetail";
+import Certifications from "./pages/Certifications";
 import LoadingScreen from "./components/LoadingScreen";
 import FloatingButtons from "./components/FloatingButtons";
 
@@ -47,6 +48,7 @@ function AnimatedAppRoutes() {
           <Route path="/product/:id" element={<ProductDetail />} />
           <Route path="/products/:id" element={<ProductDetail />} />
           <Route path="/about" element={<About />} />
+          <Route path="/certifications" element={<Certifications />} />
           <Route path="/contact" element={<Contact />} />
           {/* Fallback routing */}
           <Route path="*" element={<Home />} />
